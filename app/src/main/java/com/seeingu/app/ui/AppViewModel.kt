@@ -1,8 +1,10 @@
 package com.seeingu.app.ui
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.seeingu.app.data.model.AppMode
+import com.seeingu.app.data.model.CaptureMode
 import com.seeingu.app.data.model.DashboardData
 import com.seeingu.app.data.repository.SeeingURepository
 import com.seeingu.app.prefs.AppPreferences
@@ -11,12 +13,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /** Holds cross-screen state: chosen mode, the pending PIN, and dashboard data. */
-class AppViewModel(private val prefs: AppPreferences) : ViewModel() {
+class AppViewModel(private val prefs: AppPreferences, appContext: Context) : ViewModel() {
 
-    private val repo = SeeingURepository()
+    private val repo = SeeingURepository(appContext)
 
     private val _dashboard = MutableStateFlow<DashboardData?>(null)
     val dashboard: StateFlow<DashboardData?> = _dashboard
+
+    /** Fixed for the lifetime of the app — it's a build flavor, not a runtime setting. */
+    val captureMode: CaptureMode = repo.captureMode
 
     var pendingPin: String = ""
         private set

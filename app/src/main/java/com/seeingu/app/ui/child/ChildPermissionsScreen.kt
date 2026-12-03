@@ -19,6 +19,7 @@ fun ChildPermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
     var notif by remember { mutableStateOf(false) }
     var battery by remember { mutableStateOf(false) }
     var usage by remember { mutableStateOf(false) }
+    var calls by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
 
     StepScaffold(title = "Child setup · 2 of 3", onBack = onBack) {
@@ -33,6 +34,7 @@ fun ChildPermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
             PermRow("Notification access", "Read notifications from WhatsApp, Instagram, etc.", notif) { notif = it; error = null }
             PermRow("Ignore battery optimization", "Keep running in the background", battery) { battery = it }
             PermRow("Usage access", "See which apps are used and for how long", usage) { usage = it }
+            PermRow("Call log access", "See incoming, outgoing, and missed calls", calls) { calls = it }
         }
         error?.let { Spacer(Modifier.height(8.dp)); Text(it, color = Warn, fontSize = 13.sp) }
         Spacer(Modifier.height(16.dp))
