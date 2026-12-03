@@ -91,11 +91,12 @@ data class DashboardData(
     val flagScore: Int
         get() = matchedFlags.sumOf { it.weight }.coerceAtLeast(0)
 
-    /** Green at 0, yellow at 1–2, red at 3 or more — a single severe flag can reach red alone. */
+    /** Green at 0, yellow at 1–6, red at 7 or more (out of each flag's 0–10 severity) —
+     *  a single severe flag (7+, e.g. an ignored meet-up invite) can reach red alone. */
     val stage: Stage
         get() = when {
             flagScore <= 0 -> Stage.GREEN
-            flagScore <= 2 -> Stage.YELLOW
+            flagScore <= 6 -> Stage.YELLOW
             else -> Stage.RED
         }
 }

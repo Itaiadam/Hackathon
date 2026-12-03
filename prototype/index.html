@@ -186,27 +186,29 @@ const CALLS = [
 
 // ---------- flag rule engine ----------
 // Every behavioral flag the app can raise, with the weight it contributes to the
-// overall Stage. Negative (concerning) flags carry a POSITIVE weight and push the
-// score up; positive (reassuring) flags carry a NEGATIVE weight and pull it back
-// down — a good sign can cancel out a mild concern instead of being ignored.
+// overall Stage, on a 0-10 severity scale in each direction. Negative (concerning)
+// flags carry a weight of 0 to 10 and push the score up — higher means more severe
+// (e.g. ignoring a friend's specific invite to meet up in person outweighs just
+// sending few messages). Positive (reassuring) flags carry 0 to -10 and pull the
+// score back down — a strong good sign can cancel out a mild concern.
 const FLAG_CATALOG = {
-  // ---- Negative (concerning) ----
-  NO_OUTGOING_MESSAGES: { weight:2, label:"No outgoing messages", detail:"Maya didn't send a single message today." },
-  FEW_OUTGOING_MESSAGES: { weight:1, label:"Very few outgoing messages", detail:"Maya sent 5 or fewer messages today." },
-  ROUTINE_LOCATION_ONLY: { weight:2, label:"Location follows only the usual routine", detail:"No deviation from Maya's normal places today." },
-  NO_CALLS: { weight:2, label:"No calls in either direction", detail:"No incoming or outgoing calls today." },
-  NO_INCOMING_MESSAGES: { weight:2, label:"No incoming messages", detail:"Maya hasn't received any messages today." },
+  // ---- Negative (concerning), 0 (mild) to 10 (severe) ----
+  IGNORED_MEETUP_INVITE: { weight:8, label:"Meet-up invite went unanswered", detail:"Someone asked to meet up and Maya hasn't replied." },
+  UNANSWERED_CHATS: { weight:7, label:"Messages left unanswered", detail:"Several incoming messages got no reply in the same chat." },
+  GROUP_ACTIVITY_NOT_PARTICIPATING: { weight:6, label:"Active group, but not participating", detail:"A group chat is busy today, but Maya hasn't taken part." },
+  NO_OUTGOING_MESSAGES: { weight:5, label:"No outgoing messages", detail:"Maya didn't send a single message today." },
+  NO_INCOMING_MESSAGES: { weight:4, label:"No incoming messages", detail:"Maya hasn't received any messages today." },
+  NO_CALLS: { weight:4, label:"No calls in either direction", detail:"No incoming or outgoing calls today." },
+  ROUTINE_LOCATION_ONLY: { weight:3, label:"Location follows only the usual routine", detail:"No deviation from Maya's normal places today." },
+  FEW_OUTGOING_MESSAGES: { weight:2, label:"Very few outgoing messages", detail:"Maya sent 5 or fewer messages today." },
   FEW_INCOMING_MESSAGES: { weight:1, label:"Few incoming messages", detail:"Maya received 10 or fewer messages today." },
-  UNANSWERED_CHATS: { weight:3, label:"Messages left unanswered", detail:"Several incoming messages got no reply in the same chat." },
-  GROUP_ACTIVITY_NOT_PARTICIPATING: { weight:3, label:"Active group, but not participating", detail:"A group chat is busy today, but Maya hasn't taken part." },
-  IGNORED_MEETUP_INVITE: { weight:3, label:"Meet-up invite went unanswered", detail:"Someone asked to meet up and Maya hasn't replied." },
-  // ---- Positive (reassuring) ----
-  OUTGOING_CALLS: { weight:-1, label:"Made outgoing calls", detail:"Maya placed at least one call today." },
-  INCOMING_CALLS: { weight:-1, label:"Answered incoming calls", detail:"Maya answered at least one call today." },
-  GROUP_PARTICIPATION: { weight:-2, label:"Active in a group chat", detail:"Maya is taking part in an active group chat." },
-  PRIVATE_CHAT_ACTIVITY: { weight:-2, label:"Active in private conversations", detail:"Maya is messaging normally one-on-one." },
-  RESPONDED_TO_INVITE: { weight:-2, label:"Responded to a meet-up invite", detail:"Maya replied to a meet-up invitation." },
-  INITIATED_AFTER_SILENCE: { weight:-3, label:"Reached out after a quiet stretch", detail:"Maya messaged first after 10+ hours with no contact — a strong good sign." },
+  // ---- Positive (reassuring), 0 (mild) to -10 (strongest) ----
+  INITIATED_AFTER_SILENCE: { weight:-8, label:"Reached out after a quiet stretch", detail:"Maya messaged first after 10+ hours with no contact — a strong good sign." },
+  RESPONDED_TO_INVITE: { weight:-7, label:"Responded to a meet-up invite", detail:"Maya replied to a meet-up invitation." },
+  GROUP_PARTICIPATION: { weight:-5, label:"Active in a group chat", detail:"Maya is taking part in an active group chat." },
+  PRIVATE_CHAT_ACTIVITY: { weight:-4, label:"Active in private conversations", detail:"Maya is messaging normally one-on-one." },
+  OUTGOING_CALLS: { weight:-3, label:"Made outgoing calls", detail:"Maya placed at least one call today." },
+  INCOMING_CALLS: { weight:-2, label:"Answered incoming calls", detail:"Maya answered at least one call today." },
 };
 
 function isFamily(item){ return FAMILY_CONTACTS.some(name => item.who.includes(name)); }
@@ -405,8 +407,10 @@ routes.parentDash = () => {
   const positive = matched.filter(f => f.weight < 0); // reassuring — lowers the score
   const flaggedCount = negative.length;
   const flagScore = Math.max(0, matched.reduce((sum,f)=>sum+f.weight, 0));
+  // Green at 0, yellow at 1-6, red at 7+ (each flag's severity is 0-10) — a single
+  // severe flag (7+, e.g. an ignored meet-up invite) can reach red alone.
   const stage = flagScore === 0 ? {label:"Green", cls:"ok", pct:16}
-    : flagScore <= 2 ? {label:"Yellow", cls:"caution", pct:50}
+    : flagScore <= 6 ? {label:"Yellow", cls:"caution", pct:50}
     : {label:"Red", cls:"warn", pct:84};
   V.innerHTML = `
   <div class="topbar">
