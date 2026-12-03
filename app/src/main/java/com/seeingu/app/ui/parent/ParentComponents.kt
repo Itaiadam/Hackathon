@@ -35,7 +35,7 @@ fun Stage.color(): Color = when (this) {
 /** Weekly flag score → traffic-light color (same thresholds as [stageForScore]). */
 fun scoreColor(score: Int): Color = when {
     score <= 0 -> Good
-    score <= 2 -> Caution
+    score <= 6 -> Caution
     else -> Warn
 }
 
@@ -177,7 +177,7 @@ fun StageBar(stage: Stage) {
         }
         Spacer(Modifier.height(4.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            MutedText("Green · 0", 10); MutedText("Yellow · 1–2", 10); MutedText("Red · 3+", 10)
+            MutedText("Green · 0", 10); MutedText("Yellow · 1–6", 10); MutedText("Red · 7+", 10)
         }
     }
 }
@@ -187,7 +187,7 @@ fun StageBar(stage: Stage) {
 fun FlagRow(flag: FlagKind, title: String, detail: String, emoji: String) {
     val color = when {
         flag.weight < 0 -> Good
-        flag.weight >= 3 -> Warn
+        flag.weight >= 7 -> Warn
         else -> Caution
     }
     val sign = if (flag.weight > 0) "+" else "−"

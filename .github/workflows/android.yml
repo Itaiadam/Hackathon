@@ -1,0 +1,57 @@
+name: Build SeeingU APK
+
+# Builds the debug APKs in the cloud (no local Android toolchain needed) and
+# publishes them so they can be installed on a real phone.
+# The app has two flavors: "mock" (demo data) and "real" (reads device sources).
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to publish the APKs to a Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build debug APKs (mock + real)
+        run: gradle assembleMockDebug assembleRealDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeeingU-debug-apks
+          path: app/build/outputs/apk/**/debug/*.apk
+          if-no-files-found: error
+
+      - name: Publish APKs to "latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: SeeingU — latest debug builds
+          body: >
+            Install on an Android phone: enable "Install unknown apps" for your
+            browser, then download and open one of the APKs below.
+            app-mock-debug.apk = demo data; app-real-debug.apk = reads real
+            on-device sources (currently the call log).
+          files: |
+            app/build/outputs/apk/mock/debug/app-mock-debug.apk
+            app/build/outputs/apk/real/debug/app-real-debug.apk

@@ -2,64 +2,63 @@ package com.seeingu.app.data.model
 
 /**
  * Every behavioral flag the app can raise from a day's activity, with the weight it
- * contributes to the overall [Stage] score.
+ * contributes to the overall [Stage] score, on a 0–10 severity scale in each direction.
  *
- * Negative (concerning) flags carry a **positive** weight and push the score up.
- * Positive (reassuring) flags carry a **negative** weight and pull it back down — a
- * good sign can cancel out a mild concern rather than just being ignored. Weights are
- * relative severity, not a percentage: they're tuned so a single serious signal (e.g.
- * ignoring a friend's meet-up invite) can matter as much as several mild ones (e.g. a
- * handful of unanswered messages).
+ * Negative (concerning) flags carry a weight of **0 to 10** and push the score up —
+ * higher means more severe (e.g. ignoring a friend's specific invitation to meet up in
+ * person is weighted higher than simply sending few messages). Positive (reassuring)
+ * flags carry a weight of **0 to -10** and pull the score back down — a strong good
+ * sign can cancel out a mild concern rather than just being ignored.
  */
 enum class FlagKind(val weight: Int, val label: String, val detail: String) {
-    // ---------------- Negative (concerning) ----------------
+    // ---------------- Negative (concerning), 0 (mild) to 10 (severe) ----------------
+    IGNORED_MEETUP_INVITE(
+        8, "Meet-up invite went unanswered",
+        "Someone asked to meet up and Maya hasn't replied.",
+    ),
+    UNANSWERED_CHATS(
+        7, "Messages left unanswered",
+        "Several incoming messages got no reply in the same chat.",
+    ),
+    GROUP_ACTIVITY_NOT_PARTICIPATING(
+        6, "Active group, but not participating",
+        "A group chat is busy today, but Maya hasn't taken part.",
+    ),
     NO_OUTGOING_MESSAGES(
-        2, "No outgoing messages",
+        5, "No outgoing messages",
         "Maya didn't send a single message today.",
     ),
-    FEW_OUTGOING_MESSAGES(
-        1, "Very few outgoing messages",
-        "Maya sent 5 or fewer messages today.",
-    ),
-    ROUTINE_LOCATION_ONLY(
-        2, "Location follows only the usual routine",
-        "No deviation from Maya's normal places today.",
+    NO_INCOMING_MESSAGES(
+        4, "No incoming messages",
+        "Maya hasn't received any messages today.",
     ),
     NO_CALLS(
-        2, "No calls in either direction",
+        4, "No calls in either direction",
         "No incoming or outgoing calls today.",
     ),
-    NO_INCOMING_MESSAGES(
-        2, "No incoming messages",
-        "Maya hasn't received any messages today.",
+    ROUTINE_LOCATION_ONLY(
+        3, "Location follows only the usual routine",
+        "No deviation from Maya's normal places today.",
+    ),
+    FEW_OUTGOING_MESSAGES(
+        2, "Very few outgoing messages",
+        "Maya sent 5 or fewer messages today.",
     ),
     FEW_INCOMING_MESSAGES(
         1, "Few incoming messages",
         "Maya received 10 or fewer messages today.",
     ),
-    UNANSWERED_CHATS(
-        3, "Messages left unanswered",
-        "Several incoming messages got no reply in the same chat.",
-    ),
-    GROUP_ACTIVITY_NOT_PARTICIPATING(
-        3, "Active group, but not participating",
-        "A group chat is busy today, but Maya hasn't taken part.",
-    ),
-    IGNORED_MEETUP_INVITE(
-        3, "Meet-up invite went unanswered",
-        "Someone asked to meet up and Maya hasn't replied.",
-    ),
 
-    // ---------------- Positive (reassuring) ----------------
-    OUTGOING_CALLS(-1, "Made outgoing calls", "Maya placed at least one call today."),
-    INCOMING_CALLS(-1, "Answered incoming calls", "Maya answered at least one call today."),
-    GROUP_PARTICIPATION(-2, "Active in a group chat", "Maya is taking part in an active group chat."),
-    PRIVATE_CHAT_ACTIVITY(-2, "Active in private conversations", "Maya is messaging normally one-on-one."),
-    RESPONDED_TO_INVITE(-2, "Responded to a meet-up invite", "Maya replied to a meet-up invitation."),
+    // ---------------- Positive (reassuring), 0 (mild) to -10 (strongest) ----------------
     INITIATED_AFTER_SILENCE(
-        -3, "Reached out after a quiet stretch",
+        -8, "Reached out after a quiet stretch",
         "Maya messaged first after 10+ hours with no contact — a strong good sign.",
     ),
+    RESPONDED_TO_INVITE(-7, "Responded to a meet-up invite", "Maya replied to a meet-up invitation."),
+    GROUP_PARTICIPATION(-5, "Active in a group chat", "Maya is taking part in an active group chat."),
+    PRIVATE_CHAT_ACTIVITY(-4, "Active in private conversations", "Maya is messaging normally one-on-one."),
+    OUTGOING_CALLS(-3, "Made outgoing calls", "Maya placed at least one call today."),
+    INCOMING_CALLS(-2, "Answered incoming calls", "Maya answered at least one call today."),
 }
 
 /**
@@ -140,9 +139,10 @@ fun ActivitySignals.evaluateFlags(): List<FlagKind> {
  *  since there is no "better than green". */
 fun List<FlagKind>.flagScore(): Int = sumOf { it.weight }.coerceAtLeast(0)
 
-/** Green at 0, yellow at 1–2, red at 3 or more — a single severe flag can reach red alone. */
+/** Green at 0, yellow at 1–6, red at 7 or more (each flag's severity is 0–10) —
+ *  a single severe flag (7+, e.g. an ignored meet-up invite) can reach red alone. */
 fun stageForScore(score: Int): Stage = when {
     score <= 0 -> Stage.GREEN
-    score <= 2 -> Stage.YELLOW
+    score <= 6 -> Stage.YELLOW
     else -> Stage.RED
 }

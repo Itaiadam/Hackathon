@@ -307,27 +307,29 @@ const CALLS = [
 
 // ---------- flag rule engine ----------
 // Every behavioral flag the app can raise, with the weight it contributes to the
-// overall Stage. Negative (concerning) flags carry a POSITIVE weight and push the
-// score up; positive (reassuring) flags carry a NEGATIVE weight and pull it back
-// down — a good sign can cancel out a mild concern instead of being ignored.
+// overall Stage, on a 0-10 severity scale in each direction. Negative (concerning)
+// flags carry a weight of 0 to 10 and push the score up — higher means more severe
+// (e.g. ignoring a friend's specific invite to meet up in person outweighs just
+// sending few messages). Positive (reassuring) flags carry 0 to -10 and pull the
+// score back down — a strong good sign can cancel out a mild concern.
 const FLAG_CATALOG = {
-  // ---- Negative (concerning) ----
-  NO_OUTGOING_MESSAGES: { weight:2, label:"No outgoing messages", detail:"Maya didn't send a single message today." },
-  FEW_OUTGOING_MESSAGES: { weight:1, label:"Very few outgoing messages", detail:"Maya sent 5 or fewer messages today." },
-  ROUTINE_LOCATION_ONLY: { weight:2, label:"Location follows only the usual routine", detail:"No deviation from Maya's normal places today." },
-  NO_CALLS: { weight:2, label:"No calls in either direction", detail:"No incoming or outgoing calls today." },
-  NO_INCOMING_MESSAGES: { weight:2, label:"No incoming messages", detail:"Maya hasn't received any messages today." },
+  // ---- Negative (concerning), 0 (mild) to 10 (severe) ----
+  IGNORED_MEETUP_INVITE: { weight:8, label:"Meet-up invite went unanswered", detail:"Someone asked to meet up and Maya hasn't replied." },
+  UNANSWERED_CHATS: { weight:7, label:"Messages left unanswered", detail:"Several incoming messages got no reply in the same chat." },
+  GROUP_ACTIVITY_NOT_PARTICIPATING: { weight:6, label:"Active group, but not participating", detail:"A group chat is busy today, but Maya hasn't taken part." },
+  NO_OUTGOING_MESSAGES: { weight:5, label:"No outgoing messages", detail:"Maya didn't send a single message today." },
+  NO_INCOMING_MESSAGES: { weight:4, label:"No incoming messages", detail:"Maya hasn't received any messages today." },
+  NO_CALLS: { weight:4, label:"No calls in either direction", detail:"No incoming or outgoing calls today." },
+  ROUTINE_LOCATION_ONLY: { weight:3, label:"Location follows only the usual routine", detail:"No deviation from Maya's normal places today." },
+  FEW_OUTGOING_MESSAGES: { weight:2, label:"Very few outgoing messages", detail:"Maya sent 5 or fewer messages today." },
   FEW_INCOMING_MESSAGES: { weight:1, label:"Few incoming messages", detail:"Maya received 10 or fewer messages today." },
-  UNANSWERED_CHATS: { weight:3, label:"Messages left unanswered", detail:"Several incoming messages got no reply in the same chat." },
-  GROUP_ACTIVITY_NOT_PARTICIPATING: { weight:3, label:"Active group, but not participating", detail:"A group chat is busy today, but Maya hasn't taken part." },
-  IGNORED_MEETUP_INVITE: { weight:3, label:"Meet-up invite went unanswered", detail:"Someone asked to meet up and Maya hasn't replied." },
-  // ---- Positive (reassuring) ----
-  OUTGOING_CALLS: { weight:-1, label:"Made outgoing calls", detail:"Maya placed at least one call today." },
-  INCOMING_CALLS: { weight:-1, label:"Answered incoming calls", detail:"Maya answered at least one call today." },
-  GROUP_PARTICIPATION: { weight:-2, label:"Active in a group chat", detail:"Maya is taking part in an active group chat." },
-  PRIVATE_CHAT_ACTIVITY: { weight:-2, label:"Active in private conversations", detail:"Maya is messaging normally one-on-one." },
-  RESPONDED_TO_INVITE: { weight:-2, label:"Responded to a meet-up invite", detail:"Maya replied to a meet-up invitation." },
-  INITIATED_AFTER_SILENCE: { weight:-3, label:"Reached out after a quiet stretch", detail:"Maya messaged first after 10+ hours with no contact — a strong good sign." },
+  // ---- Positive (reassuring), 0 (mild) to -10 (strongest) ----
+  INITIATED_AFTER_SILENCE: { weight:-8, label:"Reached out after a quiet stretch", detail:"Maya messaged first after 10+ hours with no contact — a strong good sign." },
+  RESPONDED_TO_INVITE: { weight:-7, label:"Responded to a meet-up invite", detail:"Maya replied to a meet-up invitation." },
+  GROUP_PARTICIPATION: { weight:-5, label:"Active in a group chat", detail:"Maya is taking part in an active group chat." },
+  PRIVATE_CHAT_ACTIVITY: { weight:-4, label:"Active in private conversations", detail:"Maya is messaging normally one-on-one." },
+  OUTGOING_CALLS: { weight:-3, label:"Made outgoing calls", detail:"Maya placed at least one call today." },
+  INCOMING_CALLS: { weight:-2, label:"Answered incoming calls", detail:"Maya answered at least one call today." },
 };
 
 function isFamily(item){ return FAMILY_CONTACTS.some(name => item.who.includes(name)); }
@@ -520,15 +522,15 @@ const LEVELS = {
   green:{ key:"green", name:"Green", label:"Low", color:"var(--green)", confidence:"High",
     desc:"Maya's social activity is steady and close to their own baseline. Nothing special is needed.",
     cadence:"You'll get a short monthly summary. Weekly monitoring continues as usual.",
-    history:[0,1,0,0,0,0] },
+    history:[0,2,0,0,0,0] },
   yellow:{ key:"yellow", name:"Yellow", label:"Medium", color:"var(--yellow)", confidence:"Medium",
     desc:"Over the last two weeks there's a mild drop in Maya's social activity compared with their baseline. It may be temporary (exams, illness, a holiday).",
     cadence:"You'll get a weekly update with ideas you can try. Weekly monitoring continues.",
-    history:[0,0,1,1,2,2] },
+    history:[0,1,2,4,4,3] },
   red:{ key:"red", name:"Red", label:"High", color:"var(--red)", confidence:"Medium-high",
     desc:"For three weeks in a row, across two data sources, there's a clear drop in Maya's social connections compared with their baseline. This is not a diagnosis. It's a sign that it's worth paying attention and offering more chances to meet people.",
     cadence:"We sent you an alert. Next step: a short questionnaire, then mentor suggestions.",
-    history:[1,2,3,4,6,7] },
+    history:[2,5,7,8,9,9] },
 };
 // ---- flags screen — driven by the shared rule engine above (FLAG_CATALOG / evaluateFlags) ----
 const FLAG_ICON = {
@@ -551,10 +553,10 @@ const SIGNAL_PRESETS = {
 function todayFlags(){
   return evaluateFlags(SIGNAL_PRESETS[P.level]()).map(id => ({ id, ...FLAG_CATALOG[id], ic:FLAG_ICON[id] }));
 }
-// Same thresholds as DashboardData.stage in Kotlin: green 0, yellow 1–2, red 3+.
+// Same thresholds as stageForScore() in Kotlin: green 0, yellow 1–6, red 7+.
 function flagStage(flags){
   const score = Math.max(0, flags.reduce((a,f)=>a+f.weight,0));
-  return { score, level: score<=0 ? 'green' : score<=2 ? 'yellow' : 'red' };
+  return { score, level: score<=0 ? 'green' : score<=6 ? 'yellow' : 'red' };
 }
 const TIPS = {
   yellow:[
@@ -748,7 +750,7 @@ routes.p_home = () => { const l=L(); V.innerHTML = `
 routes.p_light = () => { const l=L(); const flags=todayFlags(); const st=flagStage(flags);
   const neg=flags.filter(f=>f.weight>0), pos=flags.filter(f=>f.weight<0);
   const pct={green:16,yellow:50,red:84}[l.key];
-  const row=f=>`<div class="chg"><span>${f.ic}</span><div class="t">${f.label}<small>${N(f.detail)}</small></div><span class="v" style="color:${f.weight>0?(f.weight>=3?'var(--red)':'var(--yellow)'):'var(--green)'}">${f.weight>0?'+':'−'}${Math.abs(f.weight)}</span></div>`;
+  const row=f=>`<div class="chg"><span>${f.ic}</span><div class="t">${f.label}<small>${N(f.detail)}</small></div><span class="v" style="color:${f.weight>0?(f.weight>=7?'var(--red)':'var(--yellow)'):'var(--green)'}">${f.weight>0?'+':'−'}${Math.abs(f.weight)}</span></div>`;
   V.innerHTML = `
   ${back('p_home','Flags & traffic light')}
   <div class="pad" style="padding-top:0">
@@ -761,7 +763,7 @@ routes.p_light = () => { const l=L(); const flags=todayFlags(); const st=flagSta
       <div class="stage-track-wrap"><div class="stage-track">
         <div class="stage-seg ok ${l.key==='green'?'active':''}"></div><div class="stage-seg caution ${l.key==='yellow'?'active':''}"></div><div class="stage-seg warn ${l.key==='red'?'active':''}"></div>
       </div><div class="stage-pointer" style="left:${pct}%"></div></div>
-      <div class="stage-labels"><span>Green · 0</span><span>Yellow · 1–2</span><span>Red · 3+</span></div>
+      <div class="stage-labels"><span>Green · 0</span><span>Yellow · 1–6</span><span>Red · 7+</span></div>
     </div>
     <div class="card"><h3>What we're seeing</h3><p class="sub" style="margin:0;color:#cdd3f0">${N(l.desc)}</p></div>
     <div class="card"><h3>🚩 Flags raising the light (${neg.length})</h3>
@@ -769,7 +771,7 @@ routes.p_light = () => { const l=L(); const flags=todayFlags(); const st=flagSta
     <div class="card"><h3>💚 Good signs lowering it (${pos.length})</h3>
       ${pos.length?pos.map(row).join(''):`<p class="sub" style="margin:0">No good signs detected today.</p>`}</div>
     <div class="card"><h3>Trend · 6 weeks</h3>
-      <div class="bars">${l.history.map((v,i)=>`<div><span style="height:${Math.max(6,v*12)}%;background:${v>=3?'var(--red)':v>=1?'var(--yellow)':'var(--green)'}"></span><small>${i===5?'This wk':'Wk '+(i+1)}</small></div>`).join('')}</div>
+      <div class="bars">${l.history.map((v,i)=>`<div><span style="height:${Math.max(6,v*10)}%;background:${v>=7?'var(--red)':v>=1?'var(--yellow)':'var(--green)'}"></span><small>${i===5?'This wk':'Wk '+(i+1)}</small></div>`).join('')}</div>
       <p class="sub" style="font-size:11.5px;margin:4px 0 0">Red is only shown after at least two weeks in a row, with changes in at least two data sources.</p>
     </div>
     <div class="card"><h3>What you can do</h3>
@@ -917,7 +919,7 @@ routes.p_summary = () => {
       <button class="btn ok" style="margin-top:12px" onclick="P.feedbackSent=true;routes.p_summary();toast('Saved')">Send</button>`}
     </div>
     <div class="card"><h3>Follow-up</h3>
-      <div class="chg"><span>🚦</span><div class="t">Flag score before the meeting → this week<small>We'll keep following it across meetings</small></div><span class="v" style="color:var(--red)">7 → 4</span></div>
+      <div class="chg"><span>🚦</span><div class="t">Flag score before the meeting → this week<small>We'll keep following it across meetings</small></div><span class="v" style="color:var(--yellow)">9 → 5</span></div>
       <p class="sub" style="font-size:12px;margin:8px 0 0">If there's no improvement after a few meetings, we'll also recommend professional support.</p></div>
     <button class="btn" onclick="toast('A second meeting was suggested to ${m.name}')">📅 Book another meeting with ${m.name}</button>
   </div>`; };
@@ -934,8 +936,10 @@ routes.parentDash = () => {
   const positive = matched.filter(f => f.weight < 0); // reassuring — lowers the score
   const flaggedCount = negative.length;
   const flagScore = Math.max(0, matched.reduce((sum,f)=>sum+f.weight, 0));
+  // Green at 0, yellow at 1-6, red at 7+ (each flag's severity is 0-10) — a single
+  // severe flag (7+, e.g. an ignored meet-up invite) can reach red alone.
   const stage = flagScore === 0 ? {label:"Green", cls:"ok", pct:16}
-    : flagScore <= 2 ? {label:"Yellow", cls:"caution", pct:50}
+    : flagScore <= 6 ? {label:"Yellow", cls:"caution", pct:50}
     : {label:"Red", cls:"warn", pct:84};
   V.innerHTML = `
   <div class="topbar">

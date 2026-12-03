@@ -91,7 +91,7 @@ data class DashboardData(
     val flagScore: Int
         get() = matchedFlags.flagScore()
 
-    /** Green at 0, yellow at 1–2, red at 3 or more — see [stageForScore]. */
+    /** Green at 0, yellow at 1–6, red at 7 or more — see [stageForScore]. */
     val stage: Stage
         get() = stageForScore(flagScore)
 }

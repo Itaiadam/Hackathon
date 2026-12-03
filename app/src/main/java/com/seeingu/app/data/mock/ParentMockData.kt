@@ -30,21 +30,21 @@ object ParentMockData {
             description = "$C's social activity is steady and close to their own baseline. Nothing special is needed.",
             cadence = "You'll get a short monthly summary. Weekly monitoring continues as usual.",
             confidence = "High",
-            history = listOf(0, 1, 0, 0, 0, 0),
+            history = listOf(0, 2, 0, 0, 0, 0),
         ),
         Stage.YELLOW to StageCopy(
             name = "Yellow", label = "Medium",
             description = "Over the last two weeks there's a mild drop in $C's social activity compared with their baseline. It may be temporary (exams, illness, a holiday).",
             cadence = "You'll get a weekly update with ideas you can try. Weekly monitoring continues.",
             confidence = "Medium",
-            history = listOf(0, 0, 1, 1, 2, 2),
+            history = listOf(0, 1, 2, 4, 4, 3),
         ),
         Stage.RED to StageCopy(
             name = "Red", label = "High",
             description = "For three weeks in a row, across two data sources, there's a clear drop in $C's social connections compared with their baseline. This is not a diagnosis. It's a sign that it's worth paying attention and offering more chances to meet people.",
             cadence = "We sent you an alert. Next step: a short questionnaire, then mentor suggestions.",
             confidence = "Medium-high",
-            history = listOf(1, 2, 3, 4, 6, 7),
+            history = listOf(2, 5, 7, 8, 9, 9),
         ),
     )
 
@@ -167,7 +167,7 @@ object ParentMockData {
             "📅" to "Recommendation: a second meeting next week, possibly without a parent in the room",
             "🎨" to "Idea: join the library's comic workshop together, where there are other kids their age",
         ),
-        scoreBefore = 7,
-        scoreNow = 4,
+        scoreBefore = 9,
+        scoreNow = 5,
     )
 }
