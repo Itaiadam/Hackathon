@@ -121,6 +121,111 @@
   .reset{margin-top:14px}
   .toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
   .toast.show{opacity:.95}
+  /* ---------- parent side ---------- */
+  :root{ --green:#2ecc71; --yellow:#f5b83d; --red:#ff6b6b }
+  .hero{padding:26px 22px 10px;text-align:center}
+  .hero .brandmark{margin:0 auto 14px}
+  .lights{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}
+  .lights i{width:14px;height:14px;border-radius:50%;display:block}
+  .bullets{list-style:none;padding:0;margin:0}
+  .bullets li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14px;line-height:1.5;border-bottom:1px solid var(--line)}
+  .bullets li:last-child{border-bottom:none}
+  .bullets li .ic{font-size:18px;width:24px;flex:0 0 auto;text-align:center}
+  .bullets li small{display:block;color:var(--muted);font-size:12.5px}
+  details.acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  details.acc summary{cursor:pointer;padding:13px 14px;font-weight:600;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details.acc summary::-webkit-details-marker{display:none}
+  details.acc summary::after{content:"＋";color:var(--muted)}
+  details.acc[open] summary::after{content:"－"}
+  details.acc .in{padding:0 14px 12px;font-size:13.5px;line-height:1.6;color:#cdd3f0}
+  details.acc .in p{margin:6px 0}
+  .lvl{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+  .lvl i{width:12px;height:12px;border-radius:50%;flex:0 0 auto;margin-top:5px}
+  .input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0d1030;color:var(--txt);font-size:15px;margin:6px 0 12px;font-family:inherit}
+  label.lb{font-size:13px;color:var(--muted)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#cdd3f0;margin:6px 0 14px;cursor:pointer}
+  .check input{margin-top:3px;accent-color:var(--brand2)}
+  .steps{display:flex;gap:6px;margin:0 0 16px}
+  .steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+  .steps i.f{background:var(--brand2)}
+  .code{font-size:34px;letter-spacing:8px;font-weight:700;text-align:center;direction:ltr;margin:6px 0}
+  .qr{width:150px;height:150px;margin:8px auto;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(15,1fr);gap:0}
+  .qr b{background:#05060f}
+  .pulse{width:12px;height:12px;border-radius:50%;background:var(--yellow);display:inline-block;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,184,61,.6)}100%{box-shadow:0 0 0 12px rgba(245,184,61,0)}}
+  .status-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .status-row:last-child{border-bottom:none}
+  .status-row .t{flex:1}
+  .light-card{border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
+  .light-card::before{content:"";position:absolute;inset:0;background:var(--lc);opacity:.12;pointer-events:none}
+  .light-card .row{display:flex;align-items:center;gap:14px;position:relative}
+  .tl{width:38px;background:#05060f;border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto}
+  .tl i{width:22px;height:22px;border-radius:50%;background:#2a2f55;opacity:.5}
+  .tl i.on{opacity:1;box-shadow:0 0 12px currentColor}
+  .score{font-size:30px;font-weight:800;line-height:1}
+  .score small{font-size:13px;color:var(--muted);font-weight:500}
+  .meter{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--green) 0 34%,var(--yellow) 34% 64%,var(--red) 64% 100%);position:relative;margin:14px 0 6px}
+  .meter b{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #05060f;transform:translateX(50%)}
+  .meter-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .link{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;color:var(--txt);text-align:left;font-family:inherit;transition:.15s;position:relative}
+  .link:hover{border-color:var(--brand2);transform:translateY(-2px)}
+  .link .ic{font-size:22px;display:block;margin-bottom:6px}
+  .link b{font-size:14px;display:block}
+  .link small{font-size:11.5px;color:var(--muted)}
+  .link.wide{grid-column:1/-1}
+  .link .badge{position:absolute;top:10px;right:10px;font-size:10px;padding:3px 7px;border-radius:10px;background:var(--red);color:#fff}
+  .link.locked{opacity:.45;cursor:not-allowed}
+  .demo{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin:14px 0 4px;justify-content:center}
+  .demo button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+  .demo button.on{border-color:var(--brand2);color:var(--brand2)}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin:10px 0 4px}
+  .bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .bars span{width:100%;border-radius:6px 6px 2px 2px}
+  .bars small{font-size:10px;color:var(--muted)}
+  .chg{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .chg:last-child{border-bottom:none}
+  .chg .t{flex:1}
+  .chg .t small{display:block;color:var(--muted);font-size:11.5px}
+  .chg .v{font-weight:700;font-size:13px;direction:ltr}
+  .note{background:rgba(0,194,168,.08);border:1px solid rgba(0,194,168,.35);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:#c9f3ec;margin-bottom:12px}
+  .note.alert{background:rgba(255,107,107,.08);border-color:rgba(255,107,107,.4);color:#ffd0d0}
+  .tip{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+  .tip .ic{font-size:24px;flex:0 0 auto}
+  .tip b{font-size:14.5px;display:block;margin-bottom:3px}
+  .tip p{margin:0;font-size:13px;color:#cdd3f0;line-height:1.55}
+  .tip .why{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 8px;margin:0 -18px}
+  .carousel::-webkit-scrollbar{height:0}
+  .mentor{flex:0 0 86%;scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;transition:.15s}
+  .mentor.sel{border-color:var(--brand2);box-shadow:0 0 0 2px rgba(0,194,168,.35)}
+  .mentor .face{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:10px}
+  .mentor h3{margin:0;font-size:18px}
+  .mentor .meta{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .chip{font-size:12px;padding:6px 11px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);cursor:pointer;font-family:inherit}
+  .chip.on{background:rgba(0,194,168,.18);border-color:var(--brand2);color:#9ff5e6}
+  .chip.static{cursor:default}
+  .reason{display:flex;gap:8px;font-size:13px;padding:5px 0;color:#cdd3f0}
+  .reason::before{content:"✓";color:var(--brand2);font-weight:700}
+  .dots{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+  .dots i.on{background:var(--brand2);width:18px;border-radius:5px}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 14px}
+  .slot{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:12.5px;cursor:pointer;font-family:inherit}
+  .slot.on{border-color:var(--brand2);background:rgba(0,194,168,.15)}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .q b{font-size:14px;display:block;margin-bottom:2px}
+  .q small{color:var(--muted);font-size:11.5px}
+  .scale{display:flex;gap:6px;margin-top:8px}
+  .scale .chip{flex:1;text-align:center;padding:9px 4px}
+  .grid{display:grid;grid-template-columns:44px repeat(6,1fr);gap:4px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center;align-items:center}
+  .grid button{height:28px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+  .grid button.on{background:var(--brand2);border-color:var(--brand2)}
+  .bubble{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.55;margin:6px 0}
+  .qa{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .qa:last-child{border-bottom:none}
+  .stickybar{position:sticky;bottom:0;padding:12px 18px;background:linear-gradient(transparent,var(--bg) 30%)}
 </style>
 </head>
 <body>
@@ -144,11 +249,27 @@
   <h4>How to use this prototype</h4>
   This mirrors the SeeingU Android app so you can click through every screen on your PC. All data is mock.
   <div class="legend">
-    <span>🛡️ Child side</span><span>📊 Parent side</span><span>🔒 PIN: <b style="color:#fff">4321</b></span>
+    <span>🛡️ Child side</span><span>🚦 Parent side</span><span>🔒 PIN: <b style="color:#fff">4321</b></span>
   </div>
-  <div class="reset">
+  <div class="reset" style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="btn ghost sm" onclick="go('welcome')">↩︎ Restart from mode selection</button>
+    <button class="btn ghost sm" onclick="P.paired=true;go('p_home')">🏠 Jump to parent home</button>
   </div>
+  <h4 style="margin-top:18px">Parent screens</h4>
+  <div class="legend">
+    <span onclick="go('p_intro')" style="cursor:pointer">Intro</span>
+    <span onclick="go('p_details')" style="cursor:pointer">Details</span>
+    <span onclick="go('p_register')" style="cursor:pointer">Register</span>
+    <span onclick="go('p_waiting')" style="cursor:pointer">Waiting for child</span>
+    <span onclick="P.paired=true;go('p_home')" style="cursor:pointer">Home</span>
+    <span onclick="go('p_light')" style="cursor:pointer">Flags / traffic light</span>
+    <span onclick="go('p_tips')" style="cursor:pointer">Tips</span>
+    <span onclick="go('p_quiz')" style="cursor:pointer">Questionnaire</span>
+    <span onclick="go('p_mentors')" style="cursor:pointer">Mentors</span>
+    <span onclick="go('p_summary')" style="cursor:pointer">Meeting summary</span>
+  </div>
+  <p style="margin-top:10px">On the parent home screen you can switch the demo day (green / yellow / red). The level comes from the weighted flag engine, so tips open from yellow and the questionnaire, mentors and summary from red.</p>
+  <p><button class="btn ghost sm" onclick="go('parentDash')">🛠 Dev: raw-data dashboard (old parent view)</button></p>
   <p style="margin-top:16px">The real Kotlin/Compose app lives in <code>/app</code>. See <code>DEBUG.md</code> for running it on an emulator with <code>adb logcat</code>.</p>
 </div>
 
@@ -284,9 +405,9 @@ routes.welcome = () => { V.innerHTML = `
         <div class="ic" style="background:rgba(108,92,231,.2)">🛡️</div>
         <div><b>This is my child's phone</b><small>Install protection in the background</small></div>
       </button>
-      <button class="choice" onclick="go('parentPair')">
-        <div class="ic" style="background:rgba(0,194,168,.2)">📊</div>
-        <div><b>This is my phone (parent)</b><small>Connect to a child device &amp; view dashboard</small></div>
+      <button class="choice" onclick="go('p_intro')">
+        <div class="ic" style="background:rgba(0,194,168,.2)">🚦</div>
+        <div><b>This is my phone (parent)</b><small>Register, pair with your child &amp; see the traffic light</small></div>
       </button>
     </div>
   </div>`; };
@@ -384,15 +505,423 @@ function confirmWipe(){ V.innerHTML = `
     <button class="btn ghost" onclick="go('childControl')">Cancel</button>
   </div>`; }
 
-// ---------- PARENT: pairing ----------
-routes.parentPair = () => { V.innerHTML = `
-  <div class="backrow"><button onclick="go('welcome')">←</button><b>Connect a child device</b></div>
+// =====================================================================
+// PARENT SIDE. All data is mock.
+// Flow: intro → details → register → waiting for child → home
+//       home → flags / tips (yellow+red) / questionnaire → mentors → meeting summary (red)
+// =====================================================================
+const P = {
+  parentName:"", phone:"", childName:"Maya", childAge:12,
+  otpSent:false, paired:false, level:"red",
+  quizDone:false, mentorIdx:0, chosenMentor:null, slot:null,
+  meetingDone:false, feedbackSent:false, lightFeedback:false,
+};
+const PAIR_CODE = "482 913";
+
+const LEVELS = {
+  green:{ key:"green", name:"Green", label:"Low", color:"var(--green)", confidence:"High",
+    desc:"Maya's social activity is steady and close to their own baseline. Nothing special is needed.",
+    cadence:"You'll get a short monthly summary. Weekly monitoring continues as usual.",
+    history:[0,2,0,0,0,0] },
+  yellow:{ key:"yellow", name:"Yellow", label:"Medium", color:"var(--yellow)", confidence:"Medium",
+    desc:"Over the last two weeks there's a mild drop in Maya's social activity compared with their baseline. It may be temporary (exams, illness, a holiday).",
+    cadence:"You'll get a weekly update with ideas you can try. Weekly monitoring continues.",
+    history:[0,1,2,4,4,3] },
+  red:{ key:"red", name:"Red", label:"High", color:"var(--red)", confidence:"Medium-high",
+    desc:"For three weeks in a row, across two data sources, there's a clear drop in Maya's social connections compared with their baseline. This is not a diagnosis. It's a sign that it's worth paying attention and offering more chances to meet people.",
+    cadence:"We sent you an alert. Next step: a short questionnaire, then mentor suggestions.",
+    history:[2,5,7,8,9,9] },
+};
+// ---- flags screen — driven by the shared rule engine above (FLAG_CATALOG / evaluateFlags) ----
+const FLAG_ICON = {
+  NO_OUTGOING_MESSAGES:"✉️", FEW_OUTGOING_MESSAGES:"✉️", ROUTINE_LOCATION_ONLY:"📍", NO_CALLS:"📞",
+  NO_INCOMING_MESSAGES:"📥", FEW_INCOMING_MESSAGES:"📥", UNANSWERED_CHATS:"💬", GROUP_ACTIVITY_NOT_PARTICIPATING:"👥",
+  IGNORED_MEETUP_INVITE:"📅", OUTGOING_CALLS:"📞", INCOMING_CALLS:"📞", GROUP_PARTICIPATION:"👥",
+  PRIVATE_CHAT_ACTIVITY:"💬", RESPONDED_TO_INVITE:"📅", INITIATED_AFTER_SILENCE:"🌟",
+};
+// Demo presets for the green / yellow / red switcher. Red is the shared mock day
+// (deriveActivitySignals over MESSAGES/CALLS); the others are hand-made days.
+const SIGNAL_PRESETS = {
+  red: () => deriveActivitySignals(),
+  yellow: () => ({ outgoingMessageCount:8, incomingMessageCount:14, outgoingCallCount:1, incomingCallCount:0,
+    locationFollowsOnlyRoutine:true, unansweredChatCount:1, groupVeryActive:false, participatingInGroup:false,
+    hasPendingMeetupInvite:false, respondedToMeetupInvite:false, hoursSinceLastIncomingContact:3, initiatedContactAfterSilence:false }),
+  green: () => ({ outgoingMessageCount:12, incomingMessageCount:20, outgoingCallCount:1, incomingCallCount:2,
+    locationFollowsOnlyRoutine:false, unansweredChatCount:0, groupVeryActive:true, participatingInGroup:true,
+    hasPendingMeetupInvite:false, respondedToMeetupInvite:false, hoursSinceLastIncomingContact:1, initiatedContactAfterSilence:false }),
+};
+function todayFlags(){
+  return evaluateFlags(SIGNAL_PRESETS[P.level]()).map(id => ({ id, ...FLAG_CATALOG[id], ic:FLAG_ICON[id] }));
+}
+// Same thresholds as stageForScore() in Kotlin: green 0, yellow 1–6, red 7+.
+function flagStage(flags){
+  const score = Math.max(0, flags.reduce((a,f)=>a+f.weight,0));
+  return { score, level: score<=0 ? 'green' : score<=6 ? 'yellow' : 'red' };
+}
+const TIPS = {
+  yellow:[
+    {ic:"🍕",t:"A friend over for the evening",p:"Suggest Maya invites one friend over for pizza or a movie. One-on-one is easier than a group.",why:"Maya prefers one-on-one"},
+    {ic:"🎨",t:"A short class in something they love",p:"A few sessions of an art or music workshop at the community center. Structured activities make it easier to meet new people.",why:"Based on their interests"},
+    {ic:"💬",t:"Open conversation, no pressure",p:"Instead of \"why are you alone?\", try \"what was the most fun thing this week?\". It opens a conversation without feeling like an interrogation.",why:"Positive language keeps trust"},
+    {ic:"🚶",t:"A regular outing together",p:"A walk to the park in the afternoon, when kids their age are around.",why:"Their time out of the house dropped a little"},
+  ],
+  red:[
+    {ic:"🤝",t:"Meet a mentor from the community",p:"A volunteer close in age with shared interests. Fill in the questionnaire and get up to 3 matching suggestions.",why:"The main step at this level",cta:"p_quiz"},
+    {ic:"🏫",t:"Talk to the school counselor",p:"The counselor can share how Maya feels in class and help them connect with friends. There's no need to share traffic-light data.",why:"Recommended when the level stays high for weeks"},
+    {ic:"🎨",t:"A structured activity they love",p:"An art class or a small band. Structured activities take the pressure off meeting people.",why:"Maya feels comfortable with structured activities"},
+    {ic:"🌙",t:"A calm evening routine",p:"Agree together on a time for screens off. Maya is very active on the device late at night.",why:"Their night-time activity went up"},
+    {ic:"💬",t:"Listen without fixing",p:"If Maya shares that things are hard, you can simply reflect it back: \"that sounds frustrating\". You don't have to solve everything right away.",why:"Positive, respectful language"},
+  ],
+};
+const MENTORS = [
+  {name:"Noa", age:14, face:"🎨", bg:"rgba(108,92,231,.25)", area:"Neve Sha'anan · 1.2 km", verified:"Verified by the school coordinator",
+   interests:["Drawing","Music","Reading"],
+   reasons:["Both love drawing and music","Lives nearby, in the same neighborhood","Free Tuesday and Thursday afternoons"],
+   slots:["Tue · 4:30 PM","Thu · 5:00 PM","Thu · 6:00 PM"]},
+  {name:"Shira", age:13, face:"📚", bg:"rgba(0,194,168,.22)", area:"Ahuza · 2.0 km", verified:"Verified by the community center coordinator",
+   interests:["Reading","Cooking","Board games"],
+   reasons:["Both love reading","Also prefers one-on-one","Free Sunday afternoons"],
+   slots:["Sun · 4:00 PM","Sun · 5:30 PM"]},
+  {name:"Ido", age:15, face:"🎸", bg:"rgba(245,184,61,.22)", area:"Carmelia · 2.8 km", verified:"Verified by the school coordinator",
+   interests:["Guitar","Video games","Photography"],
+   reasons:["Both are into music","Plays guitar and can lead a structured activity","Free Wednesday afternoons"],
+   slots:["Wed · 4:00 PM","Wed · 5:30 PM"]},
+];
+const QUIZ = {
+  hobbies:{t:"What are Maya's hobbies?", h:"Choose any", opts:["Sports","Music","Video games","Art","Reading","Cooking","Nature","Dance"], multi:true, free:true},
+  talents:{t:"What is Maya good at?", h:"Choose any", opts:["Drawing","Playing music","Writing","Math","Sports","Humor","Listening"], multi:true, free:true},
+  after:{t:"What does Maya like to do after school?", h:"Choose any", opts:["Outdoors","At home","Screens","Crafts","Movement"], multi:true},
+  social:{t:"How does Maya feel in a group?", h:"Choose one", opts:["Prefers one-on-one","A couple of friends","A small group"], scale:true},
+  helps:{t:"What helps Maya feel comfortable with someone new?", h:"Choose any", opts:["A structured activity","A familiar place","A parent nearby"], multi:true},
+  avoid:{t:"Are there topics or situations Maya finds uncomfortable?", h:"Optional", text:true},
+  avail:{t:"When is Maya free?", h:"Mark time windows", grid:true},
+  area:{t:"Where is it convenient to meet?", h:"Neighborhood level", select:["Neve Sha'anan","Ahuza","Carmelia","Merkaz HaCarmel","Hadar"]},
+  wants:{t:"Has Maya said they'd like more friends?", h:"Choose one", opts:["Yes","No","Not sure"], scale:true},
+};
+const QA = { hobbies:new Set(["Art","Music","Reading"]), talents:new Set(["Drawing"]), after:new Set(["At home","Crafts"]),
+  social:"Prefers one-on-one", helps:new Set(["A structured activity","A familiar place"]), avoid:"", avail:new Set(["Tue-Afternoon","Thu-Afternoon","Thu-Evening"]),
+  area:"Neve Sha'anan", wants:"Not sure", hobbiesFree:"", talentsFree:"" };
+
+const N = s => s.replaceAll('Maya', P.childName); // mock copy is written for "Maya"
+const L = () => LEVELS[flagStage(todayFlags()).level];
+const isRed = () => L().key==="red";
+const tipsOpen = () => L().key!=="green";
+const back = (to, title) => `<div class="backrow"><button onclick="go('${to}')">←</button><b>${title}</b></div>`;
+const trafficLight = lvl => `<div class="tl">
+  <i style="color:var(--red);background:var(--red)" class="${lvl==='red'?'on':''}"></i>
+  <i style="color:var(--yellow);background:var(--yellow)" class="${lvl==='yellow'?'on':''}"></i>
+  <i style="color:var(--green);background:var(--green)" class="${lvl==='green'?'on':''}"></i></div>`;
+
+// ---------- 1. intro ----------
+routes.p_intro = () => { V.innerHTML = `
+  ${back('welcome','')}
+  <div class="hero" style="padding-top:4px">
+    <div class="brandmark">🚦</div>
+    <h2>SeeingU</h2>
+    <p class="sub">Helps parents notice early when a child is drifting away socially, and connects them with a volunteer from the community. Sensitively, with consent, and without labels.</p>
+    <div class="lights"><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--red)"></i></div>
+  </div>
+  <div class="pad" style="padding-top:6px">
+    <div class="card">
+      <ul class="bullets">
+        <li><span class="ic">🤝</span><div><b>Full consent</b><small>Your child approves on their own device and can always see what's collected and turn sources off.</small></div></li>
+        <li><span class="ic">🔒</span><div><b>No reading messages</b><small>No access to message content, photos or screenshots. Metadata only, processed on the child's device.</small></div></li>
+        <li><span class="ic">🚦</span><div><b>A simple traffic light</b><small>Green, yellow or red, with a careful explanation and ideas you can act on.</small></div></li>
+        <li><span class="ic">🌱</span><div><b>Community connection</b><small>When needed, we suggest verified mentors for a safe, coordinated meeting.</small></div></li>
+      </ul>
+    </div>
+    <button class="btn ok" onclick="go('p_register')">Get started</button>
+    <button class="btn ghost" style="margin-top:10px" onclick="go('p_details')">How does it work?</button>
+  </div>`; };
+
+// ---------- 2. detailed explanation ----------
+routes.p_details = () => { V.innerHTML = `
+  ${back('p_intro','How it works')}
+  <div class="pad" style="padding-top:0">
+    <details class="acc" open><summary>1 · Sign up and pair, with consent</summary><div class="in">
+      <p>Sign up with phone verification, then invite your child to pair with a short code or QR.</p>
+      <p>Joining needs consent from <b>both</b> you and your child. Your child approves on their own device and can always see which data is collected and turn sources off.</p></div></details>
+    <details class="acc"><summary>2 · Privacy and data collection</summary><div class="in">
+      <p>🚫 No access to message content, photos or screenshots.</p>
+      <p>📱 Everything is computed on the child's device, from metadata only: number and quality of connections, coarse location and activity patterns.</p>
+      <p>📅 For the first 14 days the app learns your child's baseline. Only then does the traffic light appear.</p></div></details>
+    <details class="acc"><summary>3 · The traffic light</summary><div class="in">
+      <div class="lvl"><i style="background:var(--green)"></i><div><b>Green · low</b><br/>A short monthly summary. Weekly monitoring continues.</div></div>
+      <div class="lvl"><i style="background:var(--yellow)"></i><div><b>Yellow · medium</b><br/>A weekly update with ideas you can try.</div></div>
+      <div class="lvl"><i style="background:var(--red)"></i><div><b>Red · high</b><br/>Only after at least two weeks in a row, with changes in at least two sources. An immediate alert, a questionnaire, and mentor suggestions.</div></div>
+      <p>The light shows a careful description and a confidence level. It's not a diagnosis or a label. If it looks wrong to you, you can tell us on the flags screen.</p></div></details>
+    <details class="acc"><summary>4 · What happens at red</summary><div class="in">
+      <p><b>A short questionnaire</b> (under 3 minutes) about hobbies, availability and area. Your child can see the answers and correct them.</p>
+      <p><b>Up to 3 verified mentors</b>, shown with match reasons only. No score, and the mentor never sees the traffic-light level.</p>
+      <p><b>Scheduling:</b> pick a mentor and a time. The mentor and their parents confirm within 48 hours; if there's no answer, the request moves to the next mentor. Your child gets a friendly invite and can accept, decline or ask for another time. Saying no is fine and isn't held against them.</p>
+      <p><b>The first meeting</b> is in a public place or with a parent present, with reminders a day before and two hours before.</p></div></details>
+    <details class="acc"><summary>5 · After the meeting</summary><div class="in">
+      <p>Each side answers two questions: How was it? Would you like to meet again?</p>
+      <p>We keep following the traffic light and, if needed, recommend professional support.</p></div></details>
+    <div class="note">💡 We only use positive language. We never describe your child as "lonely" or "invisible", and a meeting is never treatment or a problem. It's a chance to meet someone with similar hobbies.</div>
+    <button class="btn ok" onclick="go('p_register')">Sign up</button>
+  </div>`; };
+
+// ---------- 3. register ----------
+routes.p_register = () => { V.innerHTML = `
+  ${back('p_intro','Sign up')}
+  <div class="pad" style="padding-top:0">
+    <div class="steps"><i class="f"></i><i class="${P.otpSent?'f':''}"></i><i></i></div>
+    <label class="lb">Your name</label>
+    <input class="input" id="r-name" placeholder="e.g. Dana" value="${P.parentName}"/>
+    <label class="lb">Phone number</label>
+    <input class="input" id="r-phone" inputmode="tel" placeholder="050-0000000" value="${P.phone}"/>
+    ${P.otpSent ? `
+      <label class="lb">Verification code sent by SMS (demo: any 4 digits)</label>
+      <input class="input" id="r-otp" inputmode="numeric" maxlength="4" placeholder="• • • •" style="text-align:center;letter-spacing:6px"/>
+      <label class="lb">Your child's first name</label>
+      <input class="input" id="r-child" value="${P.childName}"/>
+      <label class="lb">Age</label>
+      <input class="input" id="r-age" inputmode="numeric" value="${P.childAge}" style="width:90px"/>
+      <label class="check"><input type="checkbox" id="r-consent"/><span>I understand: the app never reads content, my child must approve joining on their own device, and they can see and turn off data sources at any time.</span></label>
+      <button class="btn ok" onclick="pRegister()">Verify and create pairing code</button>
+    ` : `<button class="btn" onclick="pSendOtp()">Send verification code</button>`}
+  </div>`; };
+function pSendOtp(){
+  P.parentName=document.getElementById('r-name').value.trim(); P.phone=document.getElementById('r-phone').value.trim();
+  if(!P.parentName){toast('Please enter your name');return;}
+  if(P.phone.replace(/\D/g,'').length<9){toast('Invalid phone number');return;}
+  P.otpSent=true; routes.p_register(); toast('Verification code sent');
+}
+function pRegister(){
+  if((document.getElementById('r-otp').value||'').length!==4){toast('Enter the 4-digit code');return;}
+  const c=document.getElementById('r-child').value.trim(); if(!c){toast("Enter your child's name");return;}
+  if(!document.getElementById('r-consent').checked){toast('Please accept the privacy terms');return;}
+  P.childName=c; P.childAge=+document.getElementById('r-age').value||P.childAge; go('p_waiting');
+}
+
+// ---------- 4. waiting for child ----------
+routes.p_waiting = () => {
+  const qr=[...Array(225)].map((_,i)=>{const x=i%15,y=(i/15|0);const f=(x<4&&y<4)||(x>10&&y<4)||(x<4&&y>10);const edge=f&&(x%14===0||y%14===0||x===3||y===3||x===11||y===11||(x>0&&x<3&&y>0&&y<3)||(x>11&&x<14&&y>0&&y<3)||(x>0&&x<3&&y>11&&y<14));return (f?edge:((x*7+y*13+x*y)%3===0))?'<b></b>':'<span></span>';}).join('');
+  V.innerHTML = `
+  ${back('p_register','Waiting for '+P.childName)}
+  <div class="pad" style="padding-top:0;text-align:center">
+    <p class="sub">On ${P.childName}'s phone: install the app, choose "This is my child's phone", then scan the code or type it in.</p>
+    <div class="qr">${qr}</div>
+    <div class="code">${PAIR_CODE}</div>
+    <p class="sub" style="font-size:12px">Valid for 24 hours · <a href="#" style="color:var(--brand2)" onclick="toast('Link sent on WhatsApp');return false">Send a link</a></p>
+    <div class="card" style="text-align:left;margin-top:12px">
+      <div class="status-row"><span>✅</span><span class="t">You signed up and gave consent</span></div>
+      <div class="status-row"><span class="pulse"></span><span class="t">Waiting for ${P.childName} to approve on their device</span></div>
+      <div class="status-row" style="opacity:.5"><span>⏳</span><span class="t">14 days of learning the baseline</span></div>
+    </div>
+    <div class="note" style="text-align:left">💬 A way to bring it up: "I found an app that helps me know when to suggest more things to do with friends. It doesn't read your messages, and you can always see what it collects. Want to try it?"</div>
+    <button class="btn ghost" onclick="pChildApproved()">(Demo) ${P.childName} approved pairing</button>
+  </div>`; };
+function pChildApproved(){ P.paired=true; toast(P.childName+' is connected 🎉'); setTimeout(()=>go('p_home'),500); }
+
+// ---------- 5. child home with links ----------
+routes.p_home = () => { const l=L(); V.innerHTML = `
+  <div class="topbar">
+    <div class="kid"><div class="avatar">${P.childName[0]}</div><div><b>${P.childName}</b><div style="font-size:11px;color:var(--muted)">Connected · updated today 08:00</div></div></div>
+    <button class="btn ghost sm" onclick="go('welcome')" title="Exit">🚪</button>
+  </div>
   <div class="pad">
-    <h3>Enter pairing code</h3>
-    <p class="sub">On the child's phone, SeeingU shows a 6-digit code during setup. Enter it here to link the devices.</p>
-    <input class="field" id="pair" maxlength="6" inputmode="numeric" placeholder="______" />
-    <button class="btn" onclick="go('parentDash')">Connect →</button>
-    <button class="btn ghost" style="margin-top:10px" onclick="go('parentDash')">Use demo device (Maya)</button>
+    <div class="light-card" style="--lc:${l.color};cursor:pointer" onclick="go('p_light')">
+      <div class="row">${trafficLight(l.key)}
+        <div style="flex:1"><div style="font-size:12px;color:var(--muted)">This week</div>
+          <div style="font-size:20px;font-weight:800;color:${l.color}">${l.name} · ${l.label}</div>
+          <div style="font-size:12.5px;color:#cdd3f0;margin-top:4px">${N(l.cadence)}</div></div>
+      </div>
+    </div>
+    ${isRed()?`<div class="note alert">🔔 We sent you an alert this week. You can start with the questionnaire; it takes about 3 minutes.</div>`:''}
+    <div class="links">
+      <button class="link" onclick="go('p_light')"><span class="ic">🚩</span><b>Flags & traffic light</b><small>What we noticed and why</small></button>
+      <button class="link ${tipsOpen()?'':'locked'}" onclick="${tipsOpen()?"go('p_tips')":"toast('Tailored tips open at yellow or red')"}"><span class="ic">💡</span><b>Tailored tips</b><small>${tipsOpen()?'Ideas for this week':'From yellow and up'}</small></button>
+      <button class="link ${isRed()?'':'locked'}" onclick="${isRed()?"go('p_quiz')":"toast('Opens at red')"}">${isRed()&&!P.quizDone?'<span class="badge">New</span>':''}<span class="ic">📝</span><b>Hobbies questionnaire</b><small>${P.quizDone?'Done ✓ · you can edit':'Under 3 minutes'}</small></button>
+      <button class="link ${isRed()?'':'locked'}" onclick="${isRed()?"go('p_mentors')":"toast('Opens at red')"}"><span class="ic">🤝</span><b>Mentors</b><small>${P.chosenMentor!==null?'Invited: '+MENTORS[P.chosenMentor].name:'Up to 3 suggestions'}</small></button>
+      <button class="link wide ${isRed()?'':'locked'}" onclick="${isRed()?"go('p_summary')":"toast('Opens at red')"}"><span class="ic">📋</span><b>Meeting takeaways</b><small>${P.meetingDone?'The mentor sent a summary':'Appears after the first meeting'}</small></button>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="status-row"><span>👁️</span><span class="t">${P.childName} can see what's collected and turn sources off</span></div>
+      <div class="status-row"><span>📱</span><span class="t">3 active sources: connections, coarse location, activity patterns</span></div>
+    </div>
+    <div class="demo">Demo:
+      ${['green','yellow','red'].map(k=>`<button class="${P.level===k?'on':''}" onclick="P.level='${k}';go('p_home')">${LEVELS[k].name}</button>`).join('')}
+    </div>
+  </div>`; };
+
+// ---------- 6. flags + traffic light ----------
+routes.p_light = () => { const l=L(); const flags=todayFlags(); const st=flagStage(flags);
+  const neg=flags.filter(f=>f.weight>0), pos=flags.filter(f=>f.weight<0);
+  const pct={green:16,yellow:50,red:84}[l.key];
+  const row=f=>`<div class="chg"><span>${f.ic}</span><div class="t">${f.label}<small>${N(f.detail)}</small></div><span class="v" style="color:${f.weight>0?(f.weight>=7?'var(--red)':'var(--yellow)'):'var(--green)'}">${f.weight>0?'+':'−'}${Math.abs(f.weight)}</span></div>`;
+  V.innerHTML = `
+  ${back('p_home','Flags & traffic light')}
+  <div class="pad" style="padding-top:0">
+    <div class="light-card" style="--lc:${l.color}">
+      <div class="row">${trafficLight(l.key)}
+        <div style="flex:1"><div style="font-size:20px;font-weight:800;color:${l.color}">${l.name} · ${l.label}</div>
+          <div class="score" style="margin-top:6px">${st.score}<small> flag points today</small></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">Confidence: <b style="color:var(--txt)">${l.confidence}</b></div></div>
+      </div>
+      <div class="stage-track-wrap"><div class="stage-track">
+        <div class="stage-seg ok ${l.key==='green'?'active':''}"></div><div class="stage-seg caution ${l.key==='yellow'?'active':''}"></div><div class="stage-seg warn ${l.key==='red'?'active':''}"></div>
+      </div><div class="stage-pointer" style="left:${pct}%"></div></div>
+      <div class="stage-labels"><span>Green · 0</span><span>Yellow · 1–6</span><span>Red · 7+</span></div>
+    </div>
+    <div class="card"><h3>What we're seeing</h3><p class="sub" style="margin:0;color:#cdd3f0">${N(l.desc)}</p></div>
+    <div class="card"><h3>🚩 Flags raising the light (${neg.length})</h3>
+      ${neg.length?neg.map(row).join(''):`<p class="sub" style="margin:0">No concerning flags today 🎉</p>`}</div>
+    <div class="card"><h3>💚 Good signs lowering it (${pos.length})</h3>
+      ${pos.length?pos.map(row).join(''):`<p class="sub" style="margin:0">No good signs detected today.</p>`}</div>
+    <div class="card"><h3>Trend · 6 weeks</h3>
+      <div class="bars">${l.history.map((v,i)=>`<div><span style="height:${Math.max(6,v*10)}%;background:${v>=7?'var(--red)':v>=1?'var(--yellow)':'var(--green)'}"></span><small>${i===5?'This wk':'Wk '+(i+1)}</small></div>`).join('')}</div>
+      <p class="sub" style="font-size:11.5px;margin:4px 0 0">Red is only shown after at least two weeks in a row, with changes in at least two data sources.</p>
+    </div>
+    <div class="card"><h3>What you can do</h3>
+      ${l.key==='green'?`<p class="sub" style="margin:0">Everything looks steady. We'll keep watching and send a monthly summary.</p>`:''}
+      ${l.key==='yellow'?`<button class="btn" onclick="go('p_tips')">💡 See tailored tips</button>`:''}
+      ${l.key==='red'?`<button class="btn" onclick="go('p_quiz')">📝 Fill in the questionnaire (3 min)</button>
+        <button class="btn ghost" style="margin-top:8px" onclick="go('p_tips')">💡 Tailored tips</button>
+        <div class="note alert" style="margin:12px 0 0">🏫 If this continues or worries you, consider reaching out to the school counselor or a professional.</div>`:''}
+    </div>
+    ${P.lightFeedback?`<div class="note">Thanks! Your feedback helps us fine-tune ${P.childName}'s traffic light.</div>`:
+      `<button class="btn ghost" onclick="pLightFeedback()">🤔 The light isn't accurate</button>`}
+    <p class="sub" style="font-size:11.5px;text-align:center;margin-top:12px">This is not a diagnosis or a label. It's a careful estimate based only on metadata: counts and direction of messages and calls, and coarse location. We never read content. Contacts marked as family aren't counted.</p>
+  </div>`; };
+function pLightFeedback(){ V.innerHTML = `
+  ${back('p_light','Feedback on the light')}
+  <div class="pad" style="padding-top:0">
+    <p class="sub">What's not accurate? This helps us adjust the baseline.</p>
+    <div class="chips" id="fb">${['Holiday / vacation','Illness','Exam period','Lots of in-person time','New device','Other'].map(o=>`<button class="chip" onclick="this.classList.toggle('on')">${o}</button>`).join('')}</div>
+    <textarea class="input" rows="3" placeholder="Anything to add? (optional)"></textarea>
+    <button class="btn ok" onclick="P.lightFeedback=true;go('p_light');toast('Feedback sent')">Send</button>
+  </div>`; }
+
+// ---------- 7. tailored tips (yellow / red) ----------
+routes.p_tips = () => { const l=L(); const tips=TIPS[l.key]||TIPS.yellow; V.innerHTML = `
+  ${back('p_home','Tailored tips')}
+  <div class="pad" style="padding-top:0">
+    <div class="note" style="border-color:${l.color}">${l.key==='red'?"The light is red this week. Start with the first tip.":"The light is yellow this week. Here are a few small ideas."} Tips are based on the trend and what you told us about ${P.childName}.</div>
+    ${tips.map(t=>`<div class="tip"><span class="ic">${t.ic}</span><div style="flex:1"><b>${t.t}</b><p>${N(t.p)}</p><div class="why">Why this fits: ${N(t.why)}</div>
+      ${t.cta?`<button class="btn sm ok" style="margin-top:10px" onclick="go('${P.quizDone?'p_mentors':t.cta}')">${P.quizDone?'See mentors':'Fill in the questionnaire'}</button>`:''}</div></div>`).join('')}
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn ghost sm" style="flex:1" onclick="toast('Thanks! We\\'ll suggest more like this')">👍 Helpful</button><button class="btn ghost sm" style="flex:1" onclick="toast('Thanks, we\\'ll improve')">👎 Not a fit</button></div>
+  </div>`; };
+
+// ---------- 10. hobbies questionnaire (red) ----------
+routes.p_quiz = () => { V.innerHTML = `
+  ${back('p_home','About '+P.childName)}
+  <div class="pad" style="padding-top:0">
+    <div class="note">⏱ Under 3 minutes. ${P.childName} can see the answers and correct them. The profile is stored separately from traffic-light data.</div>
+    ${Object.entries(QUIZ).map(([k,q],i)=>`<div class="q"><b>${i+1}. ${N(q.t)}</b><small>${q.h}</small>${pQuizInput(k,q)}</div>`).join('')}
+  </div>
+  <div class="stickybar"><button class="btn ok" onclick="pQuizSubmit()">Save and show matching mentors</button></div>`; };
+function pQuizInput(k,q){
+  if(q.opts){ return `<div class="${q.scale?'scale':'chips'}">${q.opts.map(o=>{const on=q.multi?QA[k].has(o):QA[k]===o;return `<button class="chip ${on?'on':''}" onclick="pPick('${k}',&quot;${o}&quot;)">${o}</button>`;}).join('')}</div>`+
+    (q.free?`<input class="input" style="margin:8px 0 0" placeholder="Anything else?" value="${QA[k+'Free']}" oninput="QA['${k}Free']=this.value"/>`:''); }
+  if(q.text) return `<textarea class="input" rows="2" style="margin:8px 0 0" placeholder="e.g. doesn't like talking about grades" oninput="QA.avoid=this.value">${QA.avoid}</textarea>`;
+  if(q.select) return `<select class="input" style="margin:8px 0 0" onchange="QA.area=this.value">${q.select.map(o=>`<option ${QA.area===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  if(q.grid){ const days=['Sun','Mon','Tue','Wed','Thu','Fri'], parts=['Afternoon','Evening'];
+    return `<div class="grid" style="grid-template-columns:64px repeat(6,1fr)"><span></span>${days.map(d=>`<span>${d}</span>`).join('')}${parts.map(p=>`<span>${p}</span>${days.map(d=>{const id=d+'-'+p;return `<button class="${QA.avail.has(id)?'on':''}" onclick="pSlot(this,'${id}')"></button>`;}).join('')}`).join('')}</div>`; }
+  return '';
+}
+function pPick(k,o){ const q=QUIZ[k]; if(q.multi){ QA[k].has(o)?QA[k].delete(o):QA[k].add(o); } else QA[k]=o; const y=V.scrollTop; routes.p_quiz(); V.scrollTop=y; }
+function pSlot(el,id){ QA.avail.has(id)?QA.avail.delete(id):QA.avail.add(id); el.classList.toggle('on'); }
+function pQuizSubmit(){
+  if(!QA.hobbies.size){toast('Choose at least one hobby');return;}
+  if(!QA.avail.size){toast('Mark at least one time window');return;}
+  P.quizDone=true; toast('Saved. '+P.childName+' can view and correct it'); setTimeout(()=>go('p_mentors'),600);
+}
+
+// ---------- 8. mentors (swipe and pick one) ----------
+routes.p_mentors = () => {
+  if(!P.quizDone){ V.innerHTML = `${back('p_home','Mentors')}
+    <div class="center"><div class="brandmark">📝</div><h3>First, tell us about ${P.childName}</h3>
+    <p class="sub">To suggest matching mentors we need a short questionnaire, under 3 minutes.</p>
+    <button class="btn ok" onclick="go('p_quiz')">Fill in the questionnaire</button></div>`; return; }
+  if(P.chosenMentor!==null && P.slot) return pMentorStatus();
+  V.innerHTML = `
+  ${back('p_home','Suggested mentors')}
+  <div class="pad" style="padding-top:0">
+    <p class="sub" style="margin-top:0">3 verified mentors who match ${P.childName}. Swipe sideways and pick one.</p>
+    <div class="carousel" id="car" onscroll="pCarScroll()">
+      ${MENTORS.map((m,i)=>`<div class="mentor ${P.mentorIdx===i?'sel':''}">
+        <div class="face" style="background:${m.bg}">${m.face}</div>
+        <h3>${m.name}, ${m.age}</h3>
+        <div class="meta">📍 ${m.area}<br/>✅ ${m.verified}</div>
+        <div class="chips">${m.interests.map(t=>`<span class="chip static">${t}</span>`).join('')}</div>
+        <div style="font-size:12px;color:var(--muted);margin:10px 0 2px">Why ${m.name} is a good match:</div>
+        ${m.reasons.map(r=>`<div class="reason">${r}</div>`).join('')}
+        <button class="btn ${P.mentorIdx===i?'ok':'ghost'}" style="margin-top:12px" onclick="pChoose(${i})">Choose ${m.name}</button>
+      </div>`).join('')}
+    </div>
+    <div class="dots" id="cdots">${MENTORS.map((_,i)=>`<i class="${i===P.mentorIdx?'on':''}"></i>`).join('')}</div>
+    <p class="sub" style="font-size:11.5px;text-align:center">Mentors never see the traffic-light level or sensitive data, only first name, age and shared interests.</p>
+  </div>`;
+  setTimeout(()=>{const c=document.getElementById('car'); if(c&&P.mentorIdx) c.children[P.mentorIdx].scrollIntoView({inline:'center',block:'nearest'});},0);
+};
+function pCarScroll(){ const c=document.getElementById('car'); if(!c)return; const w=c.children[0].offsetWidth+12; const i=Math.min(MENTORS.length-1,Math.round(Math.abs(c.scrollLeft)/w));
+  [...document.getElementById('cdots').children].forEach((d,j)=>d.className=j===i?'on':''); }
+function pChoose(i){ P.mentorIdx=i; const m=MENTORS[i]; V.innerHTML = `
+  ${back('p_mentors','Schedule with '+m.name)}
+  <div class="pad" style="padding-top:0">
+    <p class="sub" style="margin-top:0">Time windows that work for both ${P.childName} and ${m.name}:</p>
+    <div class="slots">${m.slots.map(s=>`<button class="slot" onclick="document.querySelectorAll('.slot').forEach(e=>e.classList.remove('on'));this.classList.add('on');window._slot='${s}'">${s}</button>`).join('')}</div>
+    <label class="lb">First meeting place</label>
+    <select class="input"><option>City library · public place</option><option>Community center · public place</option><option>At home, with a parent present</option></select>
+    <div class="card"><ul class="bullets">
+      <li><span class="ic">⏳</span><div>${m.name} and their parents will confirm or suggest another time within 48 hours. If there's no answer, the request moves to the next mentor.</div></li>
+      <li><span class="ic">💌</span><div>${P.childName} gets a friendly invite in the app and can accept, decline or ask for another time. Saying no is completely fine.</div></li>
+      <li><span class="ic">⏰</span><div>Reminders go out a day before and two hours before.</div></li>
+    </ul></div>
+    <button class="btn ok" onclick="if(!window._slot){toast('Please choose a time');return;}P.chosenMentor=${i};P.slot=window._slot;window._slot=null;go('p_mentors');toast('Invite sent')">Send invite</button>
+  </div>`; V.scrollTop=0; }
+function pMentorStatus(){ const m=MENTORS[P.chosenMentor]; V.innerHTML = `
+  ${back('p_home','Meeting with '+m.name)}
+  <div class="pad" style="padding-top:0">
+    <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:52px;height:52px;border-radius:50%;background:${m.bg};display:flex;align-items:center;justify-content:center;font-size:26px">${m.face}</div>
+      <div><b>${m.name}, ${m.age}</b><div style="font-size:12.5px;color:var(--muted)">${P.slot}</div></div></div>
+    <div class="card">
+      <div class="status-row"><span>✅</span><span class="t">Invite sent</span></div>
+      <div class="status-row"><span>✅</span><span class="t">${m.name} and their parents confirmed</span></div>
+      <div class="status-row"><span>${P.meetingDone?'✅':'<span class="pulse"></span>'}</span><span class="t">${P.meetingDone?P.childName+' accepted the invite':'Waiting for '+P.childName+' to accept'}</span></div>
+      <div class="status-row" style="${P.meetingDone?'':'opacity:.5'}"><span>${P.meetingDone?'✅':'⏰'}</span><span class="t">${P.meetingDone?'The meeting took place':'Reminders: a day before and two hours before'}</span></div>
+    </div>
+    ${P.meetingDone?`<button class="btn ok" onclick="go('p_summary')">📋 See the meeting summary</button>`:
+     `<button class="btn ghost" onclick="P.meetingDone=true;toast('Meeting done');go('p_summary')">(Demo) The meeting took place</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="P.chosenMentor=null;P.slot=null;go('p_mentors')">Choose a different mentor</button>`}
+  </div>`; }
+
+// ---------- 9. meeting takeaways from the mentor (red) ----------
+routes.p_summary = () => {
+  if(!P.meetingDone){ V.innerHTML = `${back('p_home','Meeting takeaways')}
+    <div class="center"><div class="brandmark">📋</div><h3>No meeting yet</h3>
+    <p class="sub">After the first meeting, the mentor's summary appears here: how it went, what worked, and what to try next.</p>
+    <button class="btn ok" onclick="go('p_mentors')">${P.chosenMentor!==null?'Meeting status':'Choose a mentor'}</button></div>`; return; }
+  const m=MENTORS[P.chosenMentor??0]; V.innerHTML = `
+  ${back('p_home','Meeting takeaways')}
+  <div class="pad" style="padding-top:0">
+    <div class="card" style="display:flex;gap:12px;align-items:center"><div style="width:46px;height:46px;border-radius:50%;background:${m.bg};display:flex;align-items:center;justify-content:center;font-size:22px">${m.face}</div>
+      <div><b>First meeting with ${m.name}</b><div style="font-size:12px;color:var(--muted)">${P.slot||'Tue · 4:30 PM'} · City library</div></div></div>
+    <div class="card"><h3>${m.name}'s answers</h3>
+      <div class="qa"><span>How was it?</span><b>😊 Fun</b></div>
+      <div class="qa"><span>Meet again?</span><b style="color:var(--green)">Yes</b></div></div>
+    <div class="card"><h3>What ${m.name} shared</h3>
+      <div class="bubble">"We drew a short comic together. ${P.childName} was quiet at first, but opened up when we talked about characters they like. Really funny!"</div></div>
+    <div class="card"><h3>Insights and recommendations</h3>
+      <ul class="bullets">
+        <li><span class="ic">✨</span><div>A creative activity with a clear goal helped break the ice</div></li>
+        <li><span class="ic">📅</span><div>Recommendation: a second meeting next week, possibly without a parent in the room</div></li>
+        <li><span class="ic">🎨</span><div>Idea: join the library's comic workshop together, where there are other kids their age</div></li>
+      </ul></div>
+    <div class="card"><h3>And you? (2 questions)</h3>
+      ${P.feedbackSent?`<p class="sub" style="margin:0">Thanks! Your answers were saved.</p>`:`
+      <p class="sub" style="margin:0 0 6px">How was it from your side?</p>
+      <div class="scale">${['😕','😐','🙂','😊'].map(e=>`<button class="chip" onclick="this.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on')">${e}</button>`).join('')}</div>
+      <p class="sub" style="margin:12px 0 6px">Continue to another meeting?</p>
+      <div class="scale">${['Yes','Maybe','No'].map(e=>`<button class="chip" onclick="this.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));this.classList.add('on')">${e}</button>`).join('')}</div>
+      <button class="btn ok" style="margin-top:12px" onclick="P.feedbackSent=true;routes.p_summary();toast('Saved')">Send</button>`}
+    </div>
+    <div class="card"><h3>Follow-up</h3>
+      <div class="chg"><span>🚦</span><div class="t">Flag score before the meeting → this week<small>We'll keep following it across meetings</small></div><span class="v" style="color:var(--yellow)">9 → 5</span></div>
+      <p class="sub" style="font-size:12px;margin:8px 0 0">If there's no improvement after a few meetings, we'll also recommend professional support.</p></div>
+    <button class="btn" onclick="toast('A second meeting was suggested to ${m.name}')">📅 Book another meeting with ${m.name}</button>
   </div>`; };
 
 // ---------- PARENT: dashboard ----------

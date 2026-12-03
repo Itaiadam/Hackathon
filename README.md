@@ -7,8 +7,21 @@ version — everything runs on mock data.**
   (WhatsApp + phone notifications in v1; Instagram/Facebook/etc. later), hides its
   launcher icon, and is locked behind a parent PIN. The only actions available on
   the device are *Stop monitoring* and *Delete & wipe all data*.
-- **Parent side** — pair with a child device using a code, then view a dashboard
-  of collected messages, notifications, and flagged alerts.
+- **Parent side** — the parent flow:
+  1. Short intro → 2. detailed explanation → 3. registration (phone verification,
+  child details, privacy consent) → 4. waiting for the child to approve pairing
+  (code / QR) → 5. child home screen with links to everything below.
+  6. **Flags / traffic light** — today's flags from the weighted rule engine
+  (`FlagRules.kt`), split into concerning and reassuring, with the stage, trend,
+  careful wording and a "the light isn't accurate" feedback form.
+  7. **Tailored tips** — opens at yellow or red.
+  8–10. **At red only:** hobby/profile questionnaire → up to 3 swipeable mentor
+  (volunteer) suggestions with match reasons → time slot + safe place → invite
+  status → the mentor's post-meeting conclusions and the parent's 2 questions.
+  The home screen has a demo switcher (today / green / yellow / red) that replays
+  canned days through the same engine, so every screen is reachable.
+  The original message/call dashboard is kept as a debug-only "raw data" screen,
+  linked from the flags screen.
 
 > SeeingU is a parental-monitoring tool intended for a parent monitoring their own
 > minor child. No real message/notification capture is wired up yet — v1 is a
@@ -56,9 +69,12 @@ app/                         Android app (Kotlin + Jetpack Compose)
     MainActivity.kt           entry point
     ui/onboarding/            mode selection (child vs parent)
     ui/child/                 setup, permissions, PIN lock, control/wipe
-    ui/parent/                pairing + dashboard
-    data/model/               data classes
-    data/mock/MockData.kt     ALL demo content lives here
+    ui/parent/                parent flow (onboarding, home, flags, tips,
+                              questionnaire, mentors, meeting summary) + debug dashboard
+    ui/ParentState.kt         parent-side state (derives stage from the flag engine)
+    data/model/               data classes, FlagRules.kt, ParentModels.kt
+    data/mock/MockData.kt     child-side demo content + today's activity signals
+    data/mock/ParentMockData.kt  parent-side copy, tips, mentors, questionnaire
     data/repository/          single source of truth (returns mock for now)
     service/                  notification listener + foreground service
     prefs/AppPreferences.kt   mode, parent PIN, wipe (DataStore)

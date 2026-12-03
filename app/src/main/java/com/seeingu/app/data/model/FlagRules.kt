@@ -134,3 +134,15 @@ fun ActivitySignals.evaluateFlags(): List<FlagKind> {
 
     return flags
 }
+
+/** Sum of the matched flags' weights (concerning add, reassuring subtract), floored at 0
+ *  since there is no "better than green". */
+fun List<FlagKind>.flagScore(): Int = sumOf { it.weight }.coerceAtLeast(0)
+
+/** Green at 0, yellow at 1–6, red at 7 or more (each flag's severity is 0–10) —
+ *  a single severe flag (7+, e.g. an ignored meet-up invite) can reach red alone. */
+fun stageForScore(score: Int): Stage = when {
+    score <= 0 -> Stage.GREEN
+    score <= 6 -> Stage.YELLOW
+    else -> Stage.RED
+}
