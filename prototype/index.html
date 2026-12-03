@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SeeingU — Interactive Prototype</title>
+<style>
+  :root{
+    --bg:#0f1226; --panel:#171a35; --panel2:#1f2447; --line:#2b3160;
+    --txt:#eef1ff; --muted:#9aa3c7; --brand:#6c5ce7; --brand2:#00c2a8;
+    --wa:#25d366; --ig:#e1306c; --fb:#1877f2; --warn:#ff6b6b; --ok:#2ecc71;
+    --radius:22px; --shadow:0 20px 60px rgba(0,0,0,.45);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(1200px 800px at 20% -10%,#242a55 0,transparent 60%),radial-gradient(1000px 700px at 110% 10%,#0e3b39 0,transparent 55%),var(--bg);color:var(--txt);display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 20px}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+  h1.logo{font-size:26px;margin:0;letter-spacing:.5px}
+  h1.logo span{color:var(--brand2)}
+  .tagline{color:var(--muted);font-size:13px;margin:-8px 0 0}
+
+  /* phone */
+  .phone{width:360px;height:740px;background:#05060f;border-radius:46px;padding:14px;box-shadow:var(--shadow);position:relative;border:2px solid #23264d}
+  .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#05060f;border-radius:0 0 18px 18px;z-index:40}
+  .screen{position:relative;width:100%;height:100%;background:var(--bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+  .statusbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;color:var(--muted);flex:0 0 auto}
+  .view{flex:1;overflow-y:auto;overflow-x:hidden}
+  .view::-webkit-scrollbar{width:0}
+
+  .pad{padding:18px}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:14px;padding:26px}
+  .brandmark{width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 10px 30px rgba(108,92,231,.5)}
+  h2{margin:0;font-size:22px}
+  h3{margin:0 0 10px;font-size:16px}
+  p.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0}
+  .btn{border:none;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:600;cursor:pointer;width:100%;color:#fff;background:var(--brand);transition:.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+  .btn.ok{background:var(--brand2)}
+  .btn.danger{background:var(--warn)}
+  .btn.sm{padding:9px 12px;font-size:13px;width:auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .choice{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;cursor:pointer;width:100%;text-align:left;color:var(--txt);margin-bottom:12px;transition:.15s}
+  .choice:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .choice .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
+  .choice b{display:block;font-size:16px}
+  .choice small{color:var(--muted)}
+  .field{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1030;color:var(--txt);font-size:16px;letter-spacing:3px;text-align:center;margin-bottom:12px}
+  .perm{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .perm:last-child{border-bottom:none}
+  .perm .ic{font-size:20px;width:30px;text-align:center}
+  .perm .t{flex:1}
+  .perm .t b{font-size:14px}
+  .perm .t small{color:var(--muted);font-size:12px;display:block}
+  .pill{font-size:11px;padding:4px 9px;border-radius:20px;background:#2a2f55;color:var(--muted)}
+  .pill.g{background:rgba(46,204,113,.15);color:#7ef0a8}
+  .toggle{width:44px;height:26px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;flex:0 0 auto}
+  .toggle.on{background:var(--brand2)}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+  .toggle.on::after{left:21px}
+  .hidden-note{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);border-radius:14px;padding:14px;font-size:13px;color:#ffc4c4;line-height:1.5}
+  .stealth{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#05060f;gap:18px;text-align:center;padding:30px}
+  .lock-dots{display:flex;gap:10px;margin:6px 0}
+  .lock-dots i{width:13px;height:13px;border-radius:50%;background:var(--line)}
+  .lock-dots i.f{background:var(--brand2)}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:240px}
+  .keypad button{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--txt);font-size:20px;cursor:pointer}
+  .keypad button:hover{background:var(--panel2)}
+
+  /* dashboard */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar b{font-size:17px}
+  .kid{display:flex;align-items:center;gap:10px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--ig));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .stat .n{font-size:22px;font-weight:700}
+  .stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .stat .n.warn{color:var(--warn)}
+  .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+  .seg button{flex:1;border:none;background:transparent;color:var(--muted);padding:8px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:600}
+  .seg button.on{background:var(--brand);color:#fff}
+  .msg{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .msg .src{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto;color:#fff}
+  .msg .body{flex:1;min-width:0}
+  .msg .body .h{display:flex;justify-content:space-between;gap:8px}
+  .msg .body b{font-size:14px}
+  .msg .body .time{color:var(--muted);font-size:11px;flex:0 0 auto}
+  .msg .body p{margin:3px 0 0;font-size:13px;color:#cdd3f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flag{color:var(--warn);font-size:11px;margin-top:3px;display:flex;align-items:center;gap:4px}
+  .section-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 0 8px}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:13px}
+
+  .backrow{display:flex;align-items:center;gap:10px;padding:14px 18px}
+  .backrow button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:16px}
+  .footnav{display:flex;border-top:1px solid var(--line);background:var(--panel)}
+  .footnav button{flex:1;background:transparent;border:none;color:var(--muted);padding:11px 0;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .footnav button.on{color:var(--brand2)}
+  .footnav .fi{font-size:18px}
+
+  /* side controls */
+  .controls{max-width:360px;color:var(--muted);font-size:13px;line-height:1.7}
+  .controls h4{color:var(--txt);margin:0 0 6px;font-size:15px}
+  .controls code{background:var(--panel2);padding:2px 6px;border-radius:6px;color:#cdd3f0}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .legend span{font-size:11px;background:var(--panel);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+  .reset{margin-top:14px}
+  .toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:.95}
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div>
+    <h1 class="logo">Seeing<span>U</span></h1>
+    <p class="tagline">Family awareness · interactive prototype (mock data)</p>
+  </div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="statusbar"><span id="clock">9:41</span><span>📶 🔋 100%</span></div>
+      <div class="view" id="view"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <h4>How to use this prototype</h4>
+  This mirrors the SeeingU Android app so you can click through every screen on your PC. All data is mock.
+  <div class="legend">
+    <span>🛡️ Child side</span><span>📊 Parent side</span><span>🔒 PIN: <b style="color:#fff">4321</b></span>
+  </div>
+  <div class="reset">
+    <button class="btn ghost sm" onclick="go('welcome')">↩︎ Restart from mode selection</button>
+  </div>
+  <p style="margin-top:16px">The real Kotlin/Compose app lives in <code>/app</code>. See <code>DEBUG.md</code> for running it on an emulator with <code>adb logcat</code>.</p>
+</div>
+
+<script>
+// ---------- mock data ----------
+const KID = { name:"Maya", initials:"M", device:"Pixel 7 · Android 14" };
+const MESSAGES = [
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Mom ❤️", text:"Don't forget the dentist at 4pm!", time:"08:12", flag:null },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Group: 7B Class", text:"Anyone done the math homework?? 😭", time:"08:40", flag:null },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Unknown +972-5x-xxx", text:"hey, saw your profile, how old are you?", time:"09:05", flag:"Message from unknown contact" },
+  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram DM · @jordan_", text:"send me a pic 👀", time:"09:22", flag:"Flagged keyword" },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Best friend Noa", text:"meet after school at the mall?", time:"10:01", flag:null },
+  { app:"facebook", icon:"👍", color:"var(--fb)", who:"Facebook · Marketplace", text:"Your item 'bike' got a new message", time:"10:30", flag:null },
+  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram · 3 new followers", text:"you were followed by 3 accounts", time:"11:15", flag:null },
+];
+const NOTIFS = [
+  { icon:"📸", color:"var(--ig)", who:"Instagram", text:"jordan_ liked your photo", time:"09:23" },
+  { icon:"🎮", color:"#8e44ad", who:"Roblox", text:"Your friend invited you to a game", time:"11:40" },
+  { icon:"🎵", color:"#000", who:"TikTok", text:"New video from an account you follow", time:"12:05" },
+  { icon:"👍", color:"var(--fb)", who:"Facebook", text:"5 new notifications", time:"12:30" },
+  { icon:"💬", color:"var(--wa)", who:"WhatsApp", text:"3 new messages in 2 chats", time:"12:48" },
+];
+
+// ---------- tiny router ----------
+let pin = "";
+const V = document.getElementById('view');
+function go(name){ pin=""; (routes[name]||routes.welcome)(); V.scrollTop=0; }
+function toast(t){ const el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1600); }
+
+const routes = {};
+
+// ---------- onboarding ----------
+routes.welcome = () => { V.innerHTML = `
+  <div class="center">
+    <div class="brandmark">👁️</div>
+    <h2>Welcome to SeeingU</h2>
+    <p class="sub">Choose how this device will be used. You only do this once.</p>
+    <div style="width:100%;margin-top:8px">
+      <button class="choice" onclick="go('childSetup')">
+        <div class="ic" style="background:rgba(108,92,231,.2)">🛡️</div>
+        <div><b>This is my child's phone</b><small>Install protection in the background</small></div>
+      </button>
+      <button class="choice" onclick="go('parentPair')">
+        <div class="ic" style="background:rgba(0,194,168,.2)">📊</div>
+        <div><b>This is my phone (parent)</b><small>Connect to a child device &amp; view dashboard</small></div>
+      </button>
+    </div>
+  </div>`; };
+
+// ---------- CHILD: setup ----------
+let perms = { notif:false, battery:false, usage:false };
+routes.childSetup = () => { V.innerHTML = `
+  <div class="backrow"><button onclick="go('welcome')">←</button><b>Child setup · 1 of 3</b></div>
+  <div class="pad">
+    <h3>Set a parent password</h3>
+    <p class="sub">Only you (the parent) will know this PIN. It is the single way to stop or remove SeeingU from this device later.</p>
+    <div class="card">
+      <p class="sub" style="margin-top:0">Choose a 4-digit PIN</p>
+      <input class="field" id="newpin" maxlength="4" inputmode="numeric" placeholder="• • • •" />
+      <button class="btn" onclick="savePin()">Continue →</button>
+    </div>
+    <div class="hidden-note">⚠️ Write this PIN down. After setup the app hides itself and this PIN is the only way back in.</div>
+  </div>`; };
+function savePin(){ const v=document.getElementById('newpin').value; if(v.length!==4){toast('Enter 4 digits');return;} window._pin=v; go('childPerms'); }
+
+routes.childPerms = () => { V.innerHTML = `
+  <div class="backrow"><button onclick="go('childSetup')">←</button><b>Child setup · 2 of 3</b></div>
+  <div class="pad">
+    <h3>Grant permissions</h3>
+    <p class="sub">SeeingU needs these to collect activity. In the real app each opens an Android system dialog.</p>
+    <div class="card">
+      <div class="perm"><div class="ic">🔔</div><div class="t"><b>Notification access</b><small>Read notifications from WhatsApp, Instagram, etc.</small></div><div class="toggle" id="t-notif" onclick="togglePerm('notif')"></div></div>
+      <div class="perm"><div class="ic">🔋</div><div class="t"><b>Ignore battery optimization</b><small>Keep running in the background</small></div><div class="toggle" id="t-battery" onclick="togglePerm('battery')"></div></div>
+      <div class="perm"><div class="ic">📊</div><div class="t"><b>Usage access</b><small>See which apps are used and for how long</small></div><div class="toggle" id="t-usage" onclick="togglePerm('usage')"></div></div>
+    </div>
+    <button class="btn" onclick="finishPerms()">Continue →</button>
+  </div>`;
+  ['notif','battery','usage'].forEach(k=>{ if(perms[k]) document.getElementById('t-'+k).classList.add('on'); });
+};
+function togglePerm(k){ perms[k]=!perms[k]; document.getElementById('t-'+k).classList.toggle('on'); }
+function finishPerms(){ if(!perms.notif){toast('Notification access is required');return;} go('childHide'); }
+
+routes.childHide = () => { V.innerHTML = `
+  <div class="pad" style="padding-top:30px">
+    <div style="text-align:center"><div class="brandmark" style="margin:0 auto 14px">🛡️</div><h3>You're all set</h3></div>
+    <p class="sub" style="text-align:center">SeeingU is now protecting <b>${KID.name}</b>'s phone. It runs in the background and is hidden from the app drawer.</p>
+    <div class="card">
+      <div class="perm"><div class="ic">✅</div><div class="t"><b>Collecting in background</b><small>WhatsApp + phone notifications (mock)</small></div><span class="pill g">Active</span></div>
+      <div class="perm"><div class="ic">🙈</div><div class="t"><b>Hidden from launcher</b><small>Icon removed after this screen</small></div><span class="pill g">On</span></div>
+      <div class="perm"><div class="ic">🔒</div><div class="t"><b>Locked with parent PIN</b><small>Only Stop &amp; Delete is reachable</small></div><span class="pill g">On</span></div>
+    </div>
+    <div class="hidden-note">To reopen later: dial <b>*#4321#</b> in the phone app (prototype: tap below) → enter PIN. This is the only control available on the child device.</div>
+    <button class="btn ghost" style="margin-top:14px" onclick="go('childStealth')">Finish &amp; hide app →</button>
+  </div>`; };
+
+routes.childStealth = () => { V.innerHTML = `
+  <div class="stealth">
+    <div style="font-size:50px;opacity:.25">🛡️</div>
+    <p class="sub">SeeingU is running silently.<br/>On a real phone this screen would not exist — the app is invisible.</p>
+    <button class="btn ghost" style="max-width:220px" onclick="go('childLock')">⌨︎ Simulate secret dial code</button>
+  </div>`; };
+
+routes.childLock = () => { V.innerHTML = `
+  <div class="center" style="justify-content:flex-start;padding-top:40px">
+    <div class="brandmark" style="width:60px;height:60px;font-size:28px">🔒</div>
+    <h3>Enter parent PIN</h3>
+    <div class="lock-dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="key('${n}')">${n}</button>`).join('')}
+      <button onclick="go('childStealth')" style="font-size:14px">Hide</button>
+      <button onclick="key('0')">0</button>
+      <button onclick="del()">⌫</button>
+    </div>
+  </div>`; renderDots(); };
+function key(n){ if(pin.length<4){ pin+=n; renderDots(); if(pin.length===4) checkPin(); } }
+function del(){ pin=pin.slice(0,-1); renderDots(); }
+function renderDots(){ const d=document.getElementById('dots'); if(!d)return; [...d.children].forEach((c,i)=>c.className=i<pin.length?'f':''); }
+function checkPin(){ const ok = window._pin? pin===window._pin : pin==="4321"; setTimeout(()=>{ if(ok) go('childControl'); else { toast('Wrong PIN'); pin=""; renderDots(); } },150); }
+
+routes.childControl = () => { V.innerHTML = `
+  <div class="topbar"><b>🛡️ SeeingU — Child</b><span class="pill g">Running</span></div>
+  <div class="pad">
+    <div class="card">
+      <h3 style="margin-top:0">${KID.name}'s device</h3>
+      <p class="sub">${KID.device}</p>
+      <div class="perm"><div class="ic">📡</div><div class="t"><b>Status</b><small>Syncing to parent every 15 min</small></div><span class="pill g">Online</span></div>
+      <div class="perm"><div class="ic">📨</div><div class="t"><b>Captured today</b><small>WhatsApp + notifications</small></div><span class="pill">${MESSAGES.length+NOTIFS.length} items</span></div>
+    </div>
+    <p class="sub">The only actions allowed on the child device:</p>
+    <button class="btn danger" onclick="toast('Monitoring paused (mock)')">⏸ Stop monitoring</button>
+    <button class="btn ghost" style="margin-top:10px;border-color:var(--warn);color:#ffb3b3" onclick="confirmWipe()">🗑 Delete app &amp; wipe all child data</button>
+    <div class="hidden-note" style="margin-top:14px">Deleting removes SeeingU and permanently clears everything collected about ${KID.name} from this phone.</div>
+  </div>`; };
+function confirmWipe(){ V.innerHTML = `
+  <div class="center">
+    <div class="brandmark" style="background:var(--warn)">🗑</div>
+    <h3>Delete everything?</h3>
+    <p class="sub">This uninstalls SeeingU and erases all collected data for ${KID.name}. This cannot be undone.</p>
+    <button class="btn danger" onclick="go('welcome');setTimeout(()=>toast('App removed &amp; data wiped'),300)">Yes, delete &amp; wipe</button>
+    <button class="btn ghost" onclick="go('childControl')">Cancel</button>
+  </div>`; }
+
+// ---------- PARENT: pairing ----------
+routes.parentPair = () => { V.innerHTML = `
+  <div class="backrow"><button onclick="go('welcome')">←</button><b>Connect a child device</b></div>
+  <div class="pad">
+    <h3>Enter pairing code</h3>
+    <p class="sub">On the child's phone, SeeingU shows a 6-digit code during setup. Enter it here to link the devices.</p>
+    <input class="field" id="pair" maxlength="6" inputmode="numeric" placeholder="______" />
+    <button class="btn" onclick="go('parentDash')">Connect →</button>
+    <button class="btn ghost" style="margin-top:10px" onclick="go('parentDash')">Use demo device (Maya)</button>
+  </div>`; };
+
+// ---------- PARENT: dashboard ----------
+let tab = "messages";
+routes.parentDash = () => {
+  V.innerHTML = `
+  <div class="topbar">
+    <div class="kid"><div class="avatar">${KID.initials}</div><div><b>${KID.name}</b><div style="font-size:11px;color:var(--muted)">${KID.device}</div></div></div>
+    <span class="pill g">● Live</span>
+  </div>
+  <div class="pad" style="padding-bottom:0">
+    <div class="stats">
+      <div class="stat"><div class="n">${MESSAGES.length}</div><div class="l">Messages today</div></div>
+      <div class="stat"><div class="n">${NOTIFS.length}</div><div class="l">Notifications</div></div>
+      <div class="stat"><div class="n warn">${MESSAGES.filter(m=>m.flag).length}</div><div class="l">Flagged</div></div>
+      <div class="stat"><div class="n">3h 42m</div><div class="l">Screen time</div></div>
+    </div>
+    <div class="seg">
+      <button class="${tab==='messages'?'on':''}" onclick="setTab('messages')">Messages</button>
+      <button class="${tab==='notifs'?'on':''}" onclick="setTab('notifs')">Notifications</button>
+      <button class="${tab==='alerts'?'on':''}" onclick="setTab('alerts')">Alerts</button>
+    </div>
+    <div id="feed"></div>
+  </div>
+  <div class="footnav">
+    <button class="on"><span class="fi">📊</span>Dashboard</button>
+    <button onclick="toast('Timeline — coming soon')"><span class="fi">🕑</span>Timeline</button>
+    <button onclick="toast('Settings — coming soon')"><span class="fi">⚙️</span>Settings</button>
+    <button onclick="go('welcome')"><span class="fi">🚪</span>Exit</button>
+  </div>`;
+  renderFeed();
+};
+function setTab(t){ tab=t; routes.parentDash(); }
+function renderFeed(){
+  const f=document.getElementById('feed'); if(!f)return;
+  if(tab==='messages'){
+    f.innerHTML = MESSAGES.map(m=>msgRow(m)).join('');
+  } else if(tab==='notifs'){
+    f.innerHTML = NOTIFS.map(n=>msgRow({...n, who:n.who, text:n.text})).join('');
+  } else {
+    const flagged = MESSAGES.filter(m=>m.flag);
+    f.innerHTML = flagged.length? flagged.map(m=>msgRow(m)).join('')
+      : `<div class="empty">No alerts right now 🎉</div>`;
+  }
+}
+function msgRow(m){ return `
+  <div class="msg">
+    <div class="src" style="background:${m.color}">${m.icon}</div>
+    <div class="body">
+      <div class="h"><b>${m.who}</b><span class="time">${m.time}</span></div>
+      <p>${m.text}</p>
+      ${m.flag?`<div class="flag">⚠️ ${m.flag}</div>`:''}
+    </div>
+  </div>`; }
+
+// clock + boot
+function tick(){ const d=new Date(); document.getElementById('clock').textContent = d.toTimeString().slice(0,5); }
+setInterval(tick,1000); tick();
+go('welcome');
+</script>
+</body>
+</html>

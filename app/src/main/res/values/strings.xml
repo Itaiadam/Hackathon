@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SeeingU</string>
+    <string name="child_channel_name">Background sync</string>
+</resources>
