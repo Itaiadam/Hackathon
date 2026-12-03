@@ -8,7 +8,7 @@
   :root{
     --bg:#0f1226; --panel:#171a35; --panel2:#1f2447; --line:#2b3160;
     --txt:#eef1ff; --muted:#9aa3c7; --brand:#6c5ce7; --brand2:#00c2a8;
-    --wa:#25d366; --ig:#e1306c; --fb:#1877f2; --warn:#ff6b6b; --ok:#2ecc71;
+    --wa:#25d366; --ig:#e1306c; --fb:#1877f2; --warn:#ff6b6b; --ok:#2ecc71; --caution:#f1c40f;
     --radius:22px; --shadow:0 20px 60px rgba(0,0,0,.45);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -72,11 +72,25 @@
   .topbar b{font-size:17px}
   .kid{display:flex;align-items:center;gap:10px}
   .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--ig));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
   .stat .n{font-size:22px;font-weight:700}
   .stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
   .stat .n.warn{color:var(--warn)}
+  .stat .n.ok{color:var(--ok)}
+  .stat .n.caution{color:var(--caution)}
+  .datasource{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);padding:2px 2px 12px}
+  .stage-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+  .stage-track-wrap{position:relative;margin:16px 2px 8px}
+  .stage-track{display:flex;gap:4px;height:10px}
+  .stage-seg{flex:1;border-radius:4px;opacity:.35}
+  .stage-seg.active{opacity:1}
+  .stage-seg.ok{background:var(--ok)}
+  .stage-seg.caution{background:var(--caution)}
+  .stage-seg.warn{background:var(--warn)}
+  .stage-pointer{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #fff;transform:translateX(-50%);filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+  .stage-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .stage-positive{margin-top:10px;font-size:11px;color:var(--ok)}
   .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
   .seg button{flex:1;border:none;background:transparent;color:var(--muted);padding:8px;border-radius:9px;font-size:12px;cursor:pointer;font-weight:600}
   .seg button.on{background:var(--brand);color:#fff}
@@ -141,14 +155,20 @@
 <script>
 // ---------- mock data ----------
 const KID = { name:"Maya", initials:"M", device:"Pixel 7 · Android 14" };
+// Family contacts are excluded from the activity counts below (set by the
+// parent in settings — hardcoded here since there's no settings screen yet).
+const FAMILY_CONTACTS = ["Mom"];
+
 const MESSAGES = [
-  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Mom ❤️", text:"Don't forget the dentist at 4pm!", time:"08:12", flag:null },
-  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Group: 7B Class", text:"Anyone done the math homework?? 😭", time:"08:40", flag:null },
-  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Unknown +972-5x-xxx", text:"hey, saw your profile, how old are you?", time:"09:05", flag:"Message from unknown contact" },
-  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram DM · @jordan_", text:"send me a pic 👀", time:"09:22", flag:"Flagged keyword" },
-  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Best friend Noa", text:"meet after school at the mall?", time:"10:01", flag:null },
-  { app:"facebook", icon:"👍", color:"var(--fb)", who:"Facebook · Marketplace", text:"Your item 'bike' got a new message", time:"10:30", flag:null },
-  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram · 3 new followers", text:"you were followed by 3 accounts", time:"11:15", flag:null },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Mom ❤️", text:"Don't forget the dentist at 4pm!", time:"08:12", flag:null, dir:"in" },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Group: 7B Class", text:"Anyone done the math homework?? 😭", time:"08:40", flag:null, dir:"in" },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Unknown +972-5x-xxx", text:"hey, saw your profile, how old are you?", time:"09:05", flag:null, dir:"in" },
+  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram DM · @jordan_", text:"send me a pic 👀", time:"09:22", flag:null, dir:"in" },
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Best friend Noa", text:"meet after school at the mall?", time:"10:01", flag:null, dir:"in" },
+  { app:"facebook", icon:"👍", color:"var(--fb)", who:"Facebook · Marketplace", text:"Your item 'bike' got a new message", time:"10:30", flag:null, dir:"in" },
+  { app:"instagram", icon:"📸", color:"var(--ig)", who:"Instagram · 3 new followers", text:"you were followed by 3 accounts", time:"11:15", flag:null, dir:"in" },
+  // Maya's one reply today — to Noa's invite above.
+  { app:"whatsapp", icon:"💬", color:"var(--wa)", who:"Best friend Noa", text:"sure, see you there!", time:"10:04", flag:null, dir:"out" },
 ];
 const NOTIFS = [
   { icon:"📸", color:"var(--ig)", who:"Instagram", text:"jordan_ liked your photo", time:"09:23" },
@@ -157,6 +177,91 @@ const NOTIFS = [
   { icon:"👍", color:"var(--fb)", who:"Facebook", text:"5 new notifications", time:"12:30" },
   { icon:"💬", color:"var(--wa)", who:"WhatsApp", text:"3 new messages in 2 chats", time:"12:48" },
 ];
+const CALLS = [
+  // Missed calls don't count toward either direction — nothing was answered.
+  { app:"phone", icon:"☎️", color:"var(--muted)", who:"Unknown +972-5x-xxx", text:"Missed call", time:"09:10", dir:null },
+  { app:"phone", icon:"☎️", color:"var(--muted)", who:"Mom", text:"Incoming call · 4m 12s", time:"13:45", dir:"in" },
+  { app:"phone", icon:"☎️", color:"var(--muted)", who:"Best friend Noa", text:"Outgoing call · 1m 02s", time:"17:30", dir:"out" },
+];
+
+// ---------- flag rule engine ----------
+// Every behavioral flag the app can raise, with the weight it contributes to the
+// overall Stage. Negative (concerning) flags carry a POSITIVE weight and push the
+// score up; positive (reassuring) flags carry a NEGATIVE weight and pull it back
+// down — a good sign can cancel out a mild concern instead of being ignored.
+const FLAG_CATALOG = {
+  // ---- Negative (concerning) ----
+  NO_OUTGOING_MESSAGES: { weight:2, label:"No outgoing messages", detail:"Maya didn't send a single message today." },
+  FEW_OUTGOING_MESSAGES: { weight:1, label:"Very few outgoing messages", detail:"Maya sent 5 or fewer messages today." },
+  ROUTINE_LOCATION_ONLY: { weight:2, label:"Location follows only the usual routine", detail:"No deviation from Maya's normal places today." },
+  NO_CALLS: { weight:2, label:"No calls in either direction", detail:"No incoming or outgoing calls today." },
+  NO_INCOMING_MESSAGES: { weight:2, label:"No incoming messages", detail:"Maya hasn't received any messages today." },
+  FEW_INCOMING_MESSAGES: { weight:1, label:"Few incoming messages", detail:"Maya received 10 or fewer messages today." },
+  UNANSWERED_CHATS: { weight:3, label:"Messages left unanswered", detail:"Several incoming messages got no reply in the same chat." },
+  GROUP_ACTIVITY_NOT_PARTICIPATING: { weight:3, label:"Active group, but not participating", detail:"A group chat is busy today, but Maya hasn't taken part." },
+  IGNORED_MEETUP_INVITE: { weight:3, label:"Meet-up invite went unanswered", detail:"Someone asked to meet up and Maya hasn't replied." },
+  // ---- Positive (reassuring) ----
+  OUTGOING_CALLS: { weight:-1, label:"Made outgoing calls", detail:"Maya placed at least one call today." },
+  INCOMING_CALLS: { weight:-1, label:"Answered incoming calls", detail:"Maya answered at least one call today." },
+  GROUP_PARTICIPATION: { weight:-2, label:"Active in a group chat", detail:"Maya is taking part in an active group chat." },
+  PRIVATE_CHAT_ACTIVITY: { weight:-2, label:"Active in private conversations", detail:"Maya is messaging normally one-on-one." },
+  RESPONDED_TO_INVITE: { weight:-2, label:"Responded to a meet-up invite", detail:"Maya replied to a meet-up invitation." },
+  INITIATED_AFTER_SILENCE: { weight:-3, label:"Reached out after a quiet stretch", detail:"Maya messaged first after 10+ hours with no contact — a strong good sign." },
+};
+
+function isFamily(item){ return FAMILY_CONTACTS.some(name => item.who.includes(name)); }
+
+// The parts of today's signals that aren't derivable from messages/calls alone yet
+// (location, group membership, invite tracking, silence detection) — see README
+// "What to build next". Message/call counts are filled in below from the real lists.
+const MANUAL_SIGNALS = {
+  locationFollowsOnlyRoutine: true,
+  unansweredChatCount: 1, // the unknown contact's message above went unanswered
+  groupVeryActive: true, // "Group: 7B Class" has been busy
+  participatingInGroup: false, // ...but Maya hasn't posted in it today
+  hasPendingMeetupInvite: true, // Noa's "meet after school?" above
+  respondedToMeetupInvite: true, // ...and Maya said yes
+  hoursSinceLastIncomingContact: 2,
+  initiatedContactAfterSilence: false,
+};
+
+function deriveActivitySignals(){
+  const countedMessages = MESSAGES.filter(m => !isFamily(m));
+  const countedCalls = CALLS.filter(c => !isFamily(c));
+  return {
+    ...MANUAL_SIGNALS,
+    outgoingMessageCount: countedMessages.filter(m => m.dir==='out').length,
+    incomingMessageCount: countedMessages.filter(m => m.dir==='in').length,
+    outgoingCallCount: countedCalls.filter(c => c.dir==='out').length,
+    incomingCallCount: countedCalls.filter(c => c.dir==='in').length,
+  };
+}
+
+function evaluateFlags(s){
+  const flags = [];
+  if (s.outgoingMessageCount === 0) flags.push('NO_OUTGOING_MESSAGES');
+  else if (s.outgoingMessageCount <= 5) flags.push('FEW_OUTGOING_MESSAGES');
+  else flags.push('PRIVATE_CHAT_ACTIVITY');
+
+  if (s.incomingMessageCount === 0) flags.push('NO_INCOMING_MESSAGES');
+  else if (s.incomingMessageCount <= 10) flags.push('FEW_INCOMING_MESSAGES');
+
+  const hasOut = s.outgoingCallCount > 0, hasIn = s.incomingCallCount > 0;
+  if (!hasOut && !hasIn) flags.push('NO_CALLS');
+  else {
+    if (hasOut) flags.push('OUTGOING_CALLS');
+    if (hasIn) flags.push('INCOMING_CALLS');
+  }
+
+  if (s.locationFollowsOnlyRoutine) flags.push('ROUTINE_LOCATION_ONLY');
+  if (s.unansweredChatCount > 0) flags.push('UNANSWERED_CHATS');
+
+  if (s.groupVeryActive) flags.push(s.participatingInGroup ? 'GROUP_PARTICIPATION' : 'GROUP_ACTIVITY_NOT_PARTICIPATING');
+  if (s.hasPendingMeetupInvite) flags.push(s.respondedToMeetupInvite ? 'RESPONDED_TO_INVITE' : 'IGNORED_MEETUP_INVITE');
+  if (s.initiatedContactAfterSilence && s.hoursSinceLastIncomingContact >= 10) flags.push('INITIATED_AFTER_SILENCE');
+
+  return flags;
+}
 
 // ---------- tiny router ----------
 let pin = "";
@@ -289,23 +394,52 @@ routes.parentPair = () => { V.innerHTML = `
   </div>`; };
 
 // ---------- PARENT: dashboard ----------
+// Mock vs. real is a separate Android build (Gradle product flavor), not a
+// runtime toggle — see README. This web prototype can only ever be the mock
+// version, since there's no real device here to read from.
 let tab = "messages";
 routes.parentDash = () => {
+  const signals = deriveActivitySignals();
+  const matched = evaluateFlags(signals).map(id => ({ id, ...FLAG_CATALOG[id] }));
+  const negative = matched.filter(f => f.weight > 0); // concerning — shown in Alerts
+  const positive = matched.filter(f => f.weight < 0); // reassuring — lowers the score
+  const flaggedCount = negative.length;
+  const flagScore = Math.max(0, matched.reduce((sum,f)=>sum+f.weight, 0));
+  const stage = flagScore === 0 ? {label:"Green", cls:"ok", pct:16}
+    : flagScore <= 2 ? {label:"Yellow", cls:"caution", pct:50}
+    : {label:"Red", cls:"warn", pct:84};
   V.innerHTML = `
   <div class="topbar">
     <div class="kid"><div class="avatar">${KID.initials}</div><div><b>${KID.name}</b><div style="font-size:11px;color:var(--muted)">${KID.device}</div></div></div>
     <span class="pill g">● Live</span>
   </div>
   <div class="pad" style="padding-bottom:0">
+    <div class="datasource">
+      <span>Data source: <b>Mock demo data</b></span>
+      <span class="pill">prototype</span>
+    </div>
     <div class="stats">
       <div class="stat"><div class="n">${MESSAGES.length}</div><div class="l">Messages today</div></div>
       <div class="stat"><div class="n">${NOTIFS.length}</div><div class="l">Notifications</div></div>
-      <div class="stat"><div class="n warn">${MESSAGES.filter(m=>m.flag).length}</div><div class="l">Flagged</div></div>
-      <div class="stat"><div class="n">3h 42m</div><div class="l">Screen time</div></div>
+      <div class="stat"><div class="n warn">${flaggedCount}</div><div class="l">Flagged</div></div>
+    </div>
+    <div class="stage-card">
+      <div class="l">Stage: <span class="n ${stage.cls}" style="font-size:12px">${stage.label}</span></div>
+      <div class="stage-track-wrap">
+        <div class="stage-track">
+          <div class="stage-seg ok ${stage.cls==='ok'?'active':''}"></div>
+          <div class="stage-seg caution ${stage.cls==='caution'?'active':''}"></div>
+          <div class="stage-seg warn ${stage.cls==='warn'?'active':''}"></div>
+        </div>
+        <div class="stage-pointer" style="left:${stage.pct}%"></div>
+      </div>
+      <div class="stage-labels"><span>Green</span><span>Yellow</span><span>Red</span></div>
+      ${positive.length ? `<div class="stage-positive">✓ ${positive.map(f=>f.label).join('  ·  ')}</div>` : ''}
     </div>
     <div class="seg">
       <button class="${tab==='messages'?'on':''}" onclick="setTab('messages')">Messages</button>
       <button class="${tab==='notifs'?'on':''}" onclick="setTab('notifs')">Notifications</button>
+      <button class="${tab==='calls'?'on':''}" onclick="setTab('calls')">Calls</button>
       <button class="${tab==='alerts'?'on':''}" onclick="setTab('alerts')">Alerts</button>
     </div>
     <div id="feed"></div>
@@ -325,9 +459,14 @@ function renderFeed(){
     f.innerHTML = MESSAGES.map(m=>msgRow(m)).join('');
   } else if(tab==='notifs'){
     f.innerHTML = NOTIFS.map(n=>msgRow({...n, who:n.who, text:n.text})).join('');
+  } else if(tab==='calls'){
+    f.innerHTML = CALLS.length? CALLS.map(c=>msgRow(c)).join('')
+      : `<div class="empty">No calls captured yet</div>`;
   } else {
-    const flagged = MESSAGES.filter(m=>m.flag);
-    f.innerHTML = flagged.length? flagged.map(m=>msgRow(m)).join('')
+    const signals = deriveActivitySignals();
+    const negative = evaluateFlags(signals).map(id => ({ id, ...FLAG_CATALOG[id] })).filter(f => f.weight > 0);
+    const rows = negative.map(f => ({ app:"system", icon:"⚠️", color:"var(--muted)", who:f.label, text:f.detail, time:"Today", flag:f.label }));
+    f.innerHTML = rows.length? rows.map(m=>msgRow(m)).join('')
       : `<div class="empty">No alerts right now 🎉</div>`;
   }
 }

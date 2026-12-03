@@ -32,6 +32,22 @@ See [`DEBUG.md`](DEBUG.md) for the full setup (Android Studio + emulator + `adb
 logcat`). In short: install Android Studio, open this folder, let it sync Gradle,
 pick an emulator, and press Run.
 
+### Mock vs. real: two versions, not a setting
+
+The app comes in two Gradle product flavors — pick one from Android Studio's
+**Build Variants** panel (or `./gradlew assembleMockDebug` /
+`./gradlew assembleRealDebug`):
+
+- **mock** (e.g. `mockDebug`) — always shows the canned demo data. Safe to
+  install and demo with no permissions granted. This is what you get by default.
+- **real** (e.g. `realDebug`) — reads actual on-device sources where they're
+  wired up. Today that's just the call log (needs the "Call log access"
+  permission on the child-setup screen); messages, notifications, and the
+  wellbeing signals are still mock-backed pending a real capture/sync pipeline.
+
+There's no in-app switch between them — which one you're running shows up as a
+read-only "Mock version" / "Real version" chip on the parent dashboard.
+
 ## Project layout
 
 ```

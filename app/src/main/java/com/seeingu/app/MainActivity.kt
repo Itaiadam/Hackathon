@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
         val prefs = (application as SeeingUApp).prefs
         setContent {
             SeeingUTheme {
-                val vm: AppViewModel = viewModel(factory = AppViewModelFactory(prefs))
+                val vm: AppViewModel = viewModel(factory = AppViewModelFactory(prefs, applicationContext))
                 Surface(Modifier.fillMaxSize(), color = Bg) {
                     AppNavigation(vm)
                 }

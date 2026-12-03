@@ -58,6 +58,7 @@ fun Source.emoji(): String = when (this) {
     Source.INSTAGRAM -> "IG"
     Source.FACEBOOK -> "F"
     Source.SYSTEM -> "S"
+    Source.PHONE -> "☎"
     else -> "•"
 }
 

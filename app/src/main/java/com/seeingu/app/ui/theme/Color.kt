@@ -11,6 +11,8 @@ val Muted = Color(0xFF9AA3C7)
 val Brand = Color(0xFF6C5CE7)
 val Brand2 = Color(0xFF00C2A8)
 val Warn = Color(0xFFFF6B6B)
+val Good = Color(0xFF2ECC71)
+val Caution = Color(0xFFF1C40F)
 
 val WhatsApp = Color(0xFF25D366)
 val Instagram = Color(0xFFE1306C)
