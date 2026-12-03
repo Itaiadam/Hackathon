@@ -135,3 +135,14 @@ fun ActivitySignals.evaluateFlags(): List<FlagKind> {
 
     return flags
 }
+
+/** Sum of the matched flags' weights (concerning add, reassuring subtract), floored at 0
+ *  since there is no "better than green". */
+fun List<FlagKind>.flagScore(): Int = sumOf { it.weight }.coerceAtLeast(0)
+
+/** Green at 0, yellow at 1–2, red at 3 or more — a single severe flag can reach red alone. */
+fun stageForScore(score: Int): Stage = when {
+    score <= 0 -> Stage.GREEN
+    score <= 2 -> Stage.YELLOW
+    else -> Stage.RED
+}

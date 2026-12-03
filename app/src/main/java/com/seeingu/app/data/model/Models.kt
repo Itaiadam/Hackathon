@@ -89,13 +89,9 @@ data class DashboardData(
     /** Sum of every matched flag's weight (negative flags add, positive ones subtract);
      *  floored at 0 since Stage has no "better than green" level. */
     val flagScore: Int
-        get() = matchedFlags.sumOf { it.weight }.coerceAtLeast(0)
+        get() = matchedFlags.flagScore()
 
-    /** Green at 0, yellow at 1–2, red at 3 or more — a single severe flag can reach red alone. */
+    /** Green at 0, yellow at 1–2, red at 3 or more — see [stageForScore]. */
     val stage: Stage
-        get() = when {
-            flagScore <= 0 -> Stage.GREEN
-            flagScore <= 2 -> Stage.YELLOW
-            else -> Stage.RED
-        }
+        get() = stageForScore(flagScore)
 }
